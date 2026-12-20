@@ -1,0 +1,57 @@
+name: Build job pages
+
+# Rebuilds the job pages (/jobs/, city and kind pages, one page per job with
+# Google Jobs schema) and the sitemap whenever data/jobs.json changes on main,
+# once a day to move jobs past their closing date out of the lists (their pages
+# stay, marked closed; data/jobs.json is never edited), and on demand from the
+# Actions tab ("Run workflow"). Free: Actions minutes cost nothing on a public repo.
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/jobs.json
+  schedule:
+    - cron: "30 0 * * *"   # 06:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: build-jobs
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Rebuild pages and sitemap
+        # KEEP_LASTMOD keeps every non-job page's sitemap date as it is.
+        # The build fails (and nothing is committed) if data/jobs.json is
+        # broken or the SEO audit fails.
+        run: KEEP_LASTMOD=1 node scripts/build.js
+
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A jobs job sitemap.xml search-index.json
+          if git diff --cached --quiet; then
+            echo "No page changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild job pages"
+          git pull --rebase origin main
+          git push
+          # Pushes made by this workflow's token may not start a Pages build on
+          # their own, so ask for one explicitly.
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build request failed; the next push will publish"

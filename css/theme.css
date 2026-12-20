@@ -1556,3 +1556,24 @@ form input::placeholder, form textarea::placeholder { color: var(--slate-2); }
 .job-card .job-co { font-family: var(--f-sans); font-weight: 600; color: var(--slate); }
 .job-card .card-cta { align-items: center; justify-content: space-between; gap: .75rem; margin-top: .5rem; }
 .job-card .card-cta .btn { flex: none; }
+.job-card[hidden] { display: none; }
+.job-browse { display: grid; gap: .6rem; margin-bottom: 1.75rem; }
+.job-browse-row { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.job-browse-row b { font-family: var(--f-sans); font-size: var(--s--1); color: var(--ink); margin-right: .25rem; }
+.job-browse-row a.chip { text-decoration: none; }
+.job-browse-row a.chip:hover { border-color: var(--teal); color: var(--teal); }
+.job-promo {
+  margin-top: 2rem; padding: 1rem 1.25rem; border-radius: 14px;
+  border: 1px solid var(--rule); background: var(--card);
+}
+.job-promo p { margin: 0; font-size: var(--s--1); }
+.job-detail { display: grid; gap: 2rem; }
+@media (min-width: 62rem) { .job-detail { grid-template-columns: 20rem 1fr; align-items: start; } }
+.job-facts { display: grid; gap: .75rem; margin: 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 14px; background: var(--card); }
+.job-facts dt { font-family: var(--f-sans); font-size: var(--s--1); font-weight: 600; color: var(--slate); }
+.job-facts dd { margin: .1rem 0 0; overflow-wrap: anywhere; }
+.job-usp { margin-bottom: 1.75rem; padding: 1.25rem 1.5rem; border-radius: 14px; border: 1px solid var(--rule); background: var(--card); }
+.job-usp h2 { font-size: var(--s-2); margin: 0 0 .4rem; }
+.job-usp p { margin: 0 0 .6rem; color: var(--slate); }
+.job-usp ul { margin: 0; padding-left: 1.1rem; display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; }
+.job-usp .job-usp-tag { font-family: var(--f-sans); font-weight: 600; color: var(--teal); margin-bottom: .5rem; }

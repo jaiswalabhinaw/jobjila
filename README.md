@@ -197,6 +197,48 @@ Platforms cache previews hard. After changing one, force a re-read via
 [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) or
 [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/).
 
+## Jobs
+
+Jobjila lists **fresher jobs (IT freshers too), local, non-IT and walk-in
+jobs**. Experienced IT and role-based jobs (cloud, presales, QA, service
+delivery, trainer) go on
+[rolebasedtraining.in](https://rolebasedtraining.in/job-search.html) instead.
+**Never put the same job on both sites**: Google shows only one copy and the
+other site's page is wasted. Every jobs page carries a small box pointing IT
+job seekers to RoleBasedTraining.in.
+
+Add or edit jobs in `data/jobs.json` (a list) and push to `main`. The
+**Build job pages** Action (`.github/workflows/build-jobs.yml`) then runs
+`scripts/jobs.js`, commits the pages and asks GitHub Pages to publish. It also
+runs every morning at 06:00 IST to move closed jobs out of the lists, and can
+be run by hand from the Actions tab. It never edits `data/jobs.json` and never
+deletes a job. Running `npm run build` locally does the same.
+
+| Field | Required | Notes |
+|---|---|---|
+| `title`, `company`, `location` | yes | `location` is free text; cities like Noida, Greater Noida, Delhi, Gurugram, Hyderabad are recognised for the city pages |
+| `publishedDate` | yes | `YYYY-MM-DD` |
+| `email` / `phone` / `applyUrl` | at least one | The HR contact the employer published. `applyUrl` must be `https://` |
+| `experience` | | e.g. `Fresher`, `0–2 years`, `5+ years` — drives the experience filter and the fresher page |
+| `skills`, `description`, `salary` | | Shown on the job page |
+| `category` | | `Non-IT` puts it on /jobs/non-it/ |
+| `employmentType` | | `FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `INTERN`, … for Google Jobs |
+| `validThrough` | | `YYYY-MM-DD`; default is 15 days after `publishedDate`. After this date the job leaves the lists and the sitemap; its page stays, marked closed, without `JobPosting` schema |
+| `walkIn` | | `true` for a walk-in; also detected from "walk-in" in the title or description |
+| `slug` | | URL `/job/<slug>/`; built from company + title when missing |
+
+The same field names as rolebasedtraining.in's `jobs.json` work here.
+
+Pages generated: `/jobs/` (all jobs, filters in `js/jobs.js`), `/jobs/<city>/`
+and `/jobs/<kind>/` (only while they have a job), and `/job/<slug>/` with the
+HR contact, apply buttons and `JobPosting` schema. Old entries are removed
+from `data/jobs.json` by hand once a month; a job's page goes only then. City
+and kind pages appear only while they have an open job. Only Jobjila's own
+jobs get `JobPosting` schema.
+
+The legal pages' "Last updated" date comes from `legalUpdated` in
+`data/site.json`, so change it when you change a policy.
+
 ## Contact links
 
 There are no forms — a static site has no backend to receive one, and WhatsApp
