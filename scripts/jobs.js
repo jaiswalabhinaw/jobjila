@@ -184,6 +184,17 @@ const PROMO = `<aside class="job-promo">
       <p><b>Looking for IT or role-based jobs?</b> Cloud, presales, QA, service delivery and trainer jobs, plus Job Ready training, are on <a href="${RBT_JOBS}" rel="noopener">RoleBasedTraining.in</a>.</p>
     </aside>`;
 
+/* The promise every jobs page leads with. */
+const USP = `<div class="job-usp">
+      <h2>Apply directly to HR. No hide and seek.</h2>
+      <p>See the recruiter's real email or phone, apply in one tap, and follow up yourself, unlike job sites where you never know who gets your CV.</p>
+      <ul>
+        <li>Real HR contact on every job</li>
+        <li>Talk and follow up directly</li>
+        <li>Checked and fresh jobs only</li>
+      </ul>
+    </div>`;
+
 const SAFETY = `<p class="small muted" style="margin-top:2rem">Jobs are collected from public hiring posts where the employer shares a contact. Apply directly to the employer. Nobody should ask you for money for a job or an interview. We never charge candidates anything. <a href="/for-candidates/">How we work with candidates</a>.</p>`;
 
 function card(j) {
@@ -253,6 +264,7 @@ function jobsHub(all, groups, updated) {
 
 <section>
   <div class="wrap">
+    ${USP}
     ${browse(groups, "/jobs/")}
     <form class="job-filters" id="jobFilters" role="search" aria-label="Filter jobs" hidden>
       <div class="jf-field">
@@ -321,6 +333,7 @@ function listPage({ url, name, h1, title, description, intro, list, groups, eyeb
 
 <section>
   <div class="wrap">
+    ${USP}
     ${browse(groups, url)}
     <div class="cards">
       ${cards(list)}
@@ -408,6 +421,8 @@ function jobPage(j, used, groups) {
     wa ? `<a class="btn btn-wa btn-lg" href="https://wa.me/${wa}?text=${encodeURIComponent(`Hi, I saw the ${j.title} opening at ${j.company} on Jobjila and would like to apply.`)}" target="_blank" rel="noopener">WhatsApp HR</a>` : "",
     j.applyUrl ? `<a class="btn btn-line btn-lg" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">Apply on the original listing</a>` : "",
   ].filter(Boolean).join("\n      ");
+  const shareText = `${j.title} at ${j.company}, ${city}\nApply directly to HR \u2013 no hide and seek\n${site.url}${j.url}`;
+  const share = `<a class="btn btn-wa btn-lg" href="https://wa.me/?text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener">Share on WhatsApp</a>`;
 
   const facts = [
     ["Company", j.company], ["Location", j.location], ["Experience", j.experience],
@@ -434,6 +449,9 @@ function jobPage(j, used, groups) {
     ? `<div class="callout callout-sm"><p>This job closed on ${esc(fmtDate(j.validThrough))}. <a href="/jobs/">See the jobs open now</a>.</p></div>`
     : `<div class="btns">
       ${buttons}
+    </div>
+    <div class="btns" style="margin-top:.75rem">
+      ${share}
     </div>`}
   </div>
 </section>
@@ -445,6 +463,7 @@ function jobPage(j, used, groups) {
         ${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("\n        ")}
         ${j.email ? `<div><dt>HR email</dt><dd><a href="mailto:${esc(j.email)}?subject=${encodeURIComponent(subject)}">${esc(j.email)}</a></dd></div>` : ""}
         ${j.phone ? `<div><dt>HR phone</dt><dd><a href="tel:${esc(j.phone.replace(/[^\d+]/g, ""))}">${esc(j.phone)}</a></dd></div>` : ""}
+        ${j.email || j.phone ? `<div class="small muted">HR contact shared by the recruiter</div>` : ""}
       </dl>
       ${j.description ? `<div class="stack"><h2>About the job</h2>${j.description.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     </div>
