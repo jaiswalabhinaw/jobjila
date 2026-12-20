@@ -13,6 +13,7 @@ const buildPages = require("./pages");
 const buildTraining = require("./training");
 const buildBlog = require("./blog");
 const buildRedirects = require("./redirects");
+const buildJobs = require("./jobs");
 
 /* Pages that are not generated from the course data. */
 const STATIC_URLS = [
@@ -24,7 +25,6 @@ const STATIC_URLS = [
   { url: "/it-support/",    priority: "0.9", freq: "monthly" },
   { url: "/recruitment/",   priority: "0.9", freq: "monthly" },
   { url: "/for-candidates/", priority: "0.7", freq: "monthly" },
-  { url: "/jobs/",          priority: "0.8", freq: "daily" },
   { url: "/network/",       priority: "0.8", freq: "monthly" },
   { url: "/about/",         priority: "0.7", freq: "monthly" },
   { url: "/contact/",       priority: "0.7", freq: "yearly" },
@@ -70,15 +70,36 @@ function buildSearchIndex() {
   return out.length;
 }
 
+/* lastmod for each URL. Job pages carry the date of their newest job. Every
+   other page gets today's date — except when KEEP_LASTMOD=1 (set by the daily
+   job sync), which keeps the dates already in sitemap.xml so a jobs refresh
+   does not claim the whole site changed. */
+function previousLastmods() {
+  const fs = require("fs");
+  const path = require("path");
+  const map = new Map();
+  try {
+    const xml = fs.readFileSync(path.join(__dirname, "..", "sitemap.xml"), "utf8");
+    for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) map.set(m[1], m[2]);
+  } catch (e) { /* first build */ }
+  return map;
+}
+
 function buildSitemap() {
   const today = new Date().toISOString().slice(0, 10);
-  const urls = [...STATIC_URLS, ...buildTraining.urls(), ...buildBlog.urls()];
+  const keep = process.env.KEEP_LASTMOD === "1" ? previousLastmods() : new Map();
+  const jobUrls = buildJobs.urls();
+  const base = [...STATIC_URLS, ...buildTraining.urls(), ...buildBlog.urls()]
+    .map((u) => ({ ...u, lastmod: keep.get(site.url + u.url) || today }));
+  /* /jobs/ sits after /for-candidates/, where it was listed before. */
+  const at = base.findIndex((u) => u.url === "/for-candidates/") + 1;
+  const urls = [...base.slice(0, at), ...jobUrls.map((u) => ({ ...u, lastmod: u.lastmod || today })), ...base.slice(at)];
 
   write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map((u) => `  <url>
     <loc>${site.url}${u.url}</loc>
-    <lastmod>${today}</lastmod>
+    <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.freq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`).join("\n")}
@@ -162,11 +183,12 @@ console.log("Building Jobjila\n");
 const pages = buildPages();
 const training = buildTraining();
 const blog = buildBlog();
+const jobPages = buildJobs();
 const redirects = buildRedirects();
 const urls = buildSitemap();
 const indexed = buildSearchIndex();
 audit();
-console.log(`\n${pages} standalone + ${training} training + ${blog} blog = ${pages + training + blog} pages`);
+console.log(`\n${pages} standalone + ${training} training + ${blog} blog + ${jobPages} jobs = ${pages + training + blog + jobPages} pages`);
 console.log(`${redirects} redirect stubs for retired URLs (not in the sitemap).`);
 console.log(`${urls} sitemap URLs.`);
 console.log(`${indexed} pages in the search index.`);
