@@ -187,6 +187,7 @@ const PROMO = `<aside class="job-promo">
 /* The promise every jobs page leads with. */
 const USP = `<div class="job-usp">
       <h2>Apply directly to HR. No hide and seek.</h2>
+      <p class="job-usp-tag">Apply directly to HR + training to crack the job</p>
       <p>See the recruiter's real email or phone, apply in one tap, and follow up yourself, unlike job sites where you never know who gets your CV.</p>
       <ul>
         <li>Real HR contact on every job</li>
@@ -421,7 +422,7 @@ function jobPage(j, used, groups) {
     wa ? `<a class="btn btn-wa btn-lg" href="https://wa.me/${wa}?text=${encodeURIComponent(`Hi, I saw the ${j.title} opening at ${j.company} on Jobjila and would like to apply.`)}" target="_blank" rel="noopener">WhatsApp HR</a>` : "",
     j.applyUrl ? `<a class="btn btn-line btn-lg" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">Apply on the original listing</a>` : "",
   ].filter(Boolean).join("\n      ");
-  const shareText = `${j.title} at ${j.company}, ${city}\nApply directly to HR \u2013 no hide and seek\n${site.url}${j.url}`;
+  const shareText = `${j.title} at ${j.company}, ${city}\nApply directly to HR + training to crack the job\n${site.url}${j.url}`;
   const share = `<a class="btn btn-wa btn-lg" href="https://wa.me/?text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener">Share on WhatsApp</a>`;
 
   const facts = [
