@@ -54,6 +54,8 @@ const CITIES = [
   { slug: "ahmedabad",     name: "Ahmedabad",     region: "Gujarat",       re: /\b(?:ahmedabad)\b/i },
   { slug: "patna",         name: "Patna",         region: "Bihar",         re: /\b(?:patna)\b/i },
   { slug: "ranchi",        name: "Ranchi",        region: "Jharkhand",     re: /\b(?:ranchi)\b/i },
+  { slug: "chandigarh",    name: "Chandigarh",    region: "Chandigarh",    re: /\b(?:chandigarh|mohali|panchkula)\b/i },
+  { slug: "bhubaneswar",   name: "Bhubaneswar",   region: "Odisha",        re: /\b(?:bhubaneswar)\b/i },
   { slug: "remote",        name: "Remote",        region: "",              re: /\b(?:remote|work from home|wfh)\b/i },
 ];
 
@@ -88,7 +90,7 @@ const ROLES = [
   { slug: "healthcare", name: "Healthcare", label: "healthcare", h1: "Healthcare and hospital jobs",
     title: "Healthcare and Hospital Jobs | Jobjila",
     intro: "Doctor, nurse, health coach and hospital roles.",
-    test: (j) => /medical|doctor|nurse|hospital|health|clinic|pharmacist/i.test(text(j)) },
+    test: (j) => /medical|doctor|nurse|hospital|health coach|clinic|pharmacist/i.test(j.title) },
   { slug: "non-it", name: "Non-IT", label: "non-IT", h1: "Non-IT jobs with the HR contact",
     title: "Non-IT Jobs with Direct HR Contact | Jobjila",
     intro: "Every role outside IT: HR, sales, accounts, healthcare, manufacturing and more.",
@@ -404,12 +406,18 @@ function jobPage(j, used, groups) {
   const t = [{ name: "Home", url: "/" }, { name: "Jobs", url: "/jobs/" }, { name: j.title, url: j.url }];
   const sfx = " | Jobjila";
   const city = (citiesOf(j)[0] || {}).name || j.location;
+  /* Shorter forms of the job title: without brackets, then without the
+     part after a dash ("Customer Support Executive – Banking Voice (Walk-in)"
+     -> "Customer Support Executive – Banking Voice" -> "Customer Support Executive"). */
+  const t1 = j.title.replace(/\s*\([^)]*\)/g, "").trim();
+  const t2 = t1.split(/\s[\u2013\u2014-]\s/)[0].trim();
+  const forms = [...new Set([j.title, t1, t2])];
   const title = pickUnique([
-    `${j.title} at ${j.company}, ${city}${sfx}`,
-    `${j.title} at ${j.company}${sfx}`,
-    `${j.title}, ${city}${sfx}`,
-    `${j.title}${sfx}`,
-  ], used.titles, TITLE_MAX, (n) => `${cut(j.title, TITLE_MAX - sfx.length - 4)} ${n}${sfx}`);
+    ...forms.map((f) => `${f} at ${j.company}, ${city}${sfx}`),
+    ...forms.map((f) => `${f} at ${j.company}${sfx}`),
+    ...forms.map((f) => `${f}, ${city}${sfx}`),
+    ...forms.map((f) => `${f}${sfx}`),
+  ], used.titles, TITLE_MAX, (n) => `${cut(t2, TITLE_MAX - sfx.length - 4)} ${n}${sfx}`);
   const description = pickUnique([
     cut(`${j.company} is hiring: ${j.title} in ${j.location}.${j.experience ? ` ${j.experience}.` : ""} Apply directly to HR, free.`, 160),
   ], used.descs, 160, (n) => cut(`${j.company} is hiring: ${j.title} in ${j.location}. Listed ${j.publishedDate}, ref ${n}.`, 160));

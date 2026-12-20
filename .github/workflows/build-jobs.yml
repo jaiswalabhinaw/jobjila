@@ -42,7 +42,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A jobs job sitemap.xml search-index.json
+          git add -A -- jobs sitemap.xml search-index.json
+          # job/ may not exist yet (no jobs) or may have just been emptied.
+          if [ -d job ] || git ls-files --error-unmatch job >/dev/null 2>&1; then git add -A -- job; fi
           if git diff --cached --quiet; then
             echo "No page changes"
             exit 0
