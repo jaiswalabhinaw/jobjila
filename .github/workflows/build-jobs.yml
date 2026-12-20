@@ -2,7 +2,8 @@ name: Build job pages
 
 # Rebuilds the job pages (/jobs/, city and kind pages, one page per job with
 # Google Jobs schema) and the sitemap whenever data/jobs.json changes on main,
-# once a day to take down jobs past their closing date, and on demand from the
+# once a day to move jobs past their closing date out of the lists (their pages
+# stay, marked closed; data/jobs.json is never edited), and on demand from the
 # Actions tab ("Run workflow"). Free: Actions minutes cost nothing on a public repo.
 on:
   push:

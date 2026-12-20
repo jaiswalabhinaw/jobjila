@@ -14,10 +14,12 @@
  * the second copy as a duplicate. See the "Jobs" section of README.md for the
  * data format.
  *
- * A job drops off every page once its validThrough date has passed (15 days
- * after publishedDate when not given). City and kind pages exist only while
- * they have at least one job; pages left with none are deleted on the next
- * build and drop out of the sitemap.
+ * Jobs are never deleted by the build. Once a job's validThrough date has
+ * passed (15 days after publishedDate when not given) it leaves the lists and
+ * the sitemap, and its own page stays up marked as closed, without JobPosting
+ * schema. Old entries are removed from data/jobs.json by hand once a month;
+ * only then does the job's page go. City and kind pages exist only while they
+ * have at least one open job.
  */
 
 const fs = require("fs");
@@ -125,7 +127,7 @@ const addDays = (iso, n) => {
 
 const str = (v, max = 500) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
-/* Reads data/jobs.json, keeps well-formed jobs that have not expired, and
+/* Reads data/jobs.json, keeps well-formed jobs (open or closed), and
    fills in the slug, dates and flags every page needs. Uses the same field
    names as rolebasedtraining.in's jobs.json. */
 function loadJobs(today) {
@@ -157,7 +159,7 @@ function loadJobs(today) {
     if (!j.title || !j.company || !j.location || !j.publishedDate) continue;
     if (!j.email && !j.phone && !j.applyUrl) continue; /* a job nobody can apply to is not listed */
     j.validThrough = DATE.test(str(raw.validThrough)) ? str(raw.validThrough) : addDays(j.publishedDate, DEFAULT_DAYS);
-    if (j.validThrough < today) continue;
+    j.expired = j.validThrough < today;
     j.walkIn = raw.walkIn === true || /walk[\s-]?in/i.test(`${j.title} ${j.description}`);
     /* slug: given, or taken from a rolebasedtraining-style detailUrl, or built from company + title */
     const fromDetail = (str(raw.detailUrl).match(/^jobs\/([a-z0-9-]+)\.html$/) || [])[1];
@@ -226,7 +228,7 @@ function browse(groups, current) {
 const COMMON_FAQS = [
   { q: "What jobs does Jobjila list?", a: `Local, non-IT, fresher and walk-in jobs, each with the employer's own HR email, phone or apply link. IT and role-based jobs, such as cloud, presales and QA, are listed on <a href="${RBT_JOBS}" rel="noopener">RoleBasedTraining.in</a>.` },
   { q: "Do I pay anything to apply?", a: "No. You apply directly to the employer. Nobody should ever ask you for money for a job, an interview or a registration. If anyone does, in our name or anyone else's, it is a fraud." },
-  { q: "Is every job still open?", a: `Each job shows the date it was listed and is taken down ${DEFAULT_DAYS} days later, or sooner if the employer gives a closing date. A role can still close earlier, so check with the employer when you apply.` },
+  { q: "Is every job still open?", a: `Each job shows the date it was listed and leaves this list ${DEFAULT_DAYS} days later, or sooner if the employer gives a closing date. A role can still close earlier, so check with the employer when you apply.` },
 ];
 
 /* ---------- pages ---------- */
@@ -410,14 +412,16 @@ function jobPage(j, used, groups) {
   const facts = [
     ["Company", j.company], ["Location", j.location], ["Experience", j.experience],
     ["Salary", j.salary], ["Skills", j.skills],
-    ["Listed", fmtDate(j.publishedDate)], ["Open until", fmtDate(j.validThrough)],
+    ["Listed", fmtDate(j.publishedDate)], [j.expired ? "Closed" : "Open until", fmtDate(j.validThrough)],
   ].filter(([, v]) => v);
 
   const related = groups.all.filter((x) => x !== j && citiesOf(x).some((c) => citiesOf(j).includes(c))).slice(0, 3);
 
   return head({
     title, description, canonical: j.url,
-    extraLd: [orgLd, breadcrumbLd(t), jobLd(j)],
+    /* A closed job keeps its page but loses the JobPosting schema, so Google
+       Jobs stops showing it. */
+    extraLd: j.expired ? [orgLd, breadcrumbLd(t)] : [orgLd, breadcrumbLd(t), jobLd(j)],
     track: "consult",
   }) + `
 <section class="page-hero" data-pillar="talent">
@@ -426,9 +430,11 @@ function jobPage(j, used, groups) {
     <span class="eyebrow">${esc(j.company)}${j.walkIn ? " &middot; Walk-in" : ""}</span>
     <h1>${esc(j.title)}</h1>
     <p>${esc(j.location)}${j.experience ? ` &middot; ${esc(j.experience)}` : ""}</p>
-    <div class="btns">
+    ${j.expired
+    ? `<div class="callout callout-sm"><p>This job closed on ${esc(fmtDate(j.validThrough))}. <a href="/jobs/">See the jobs open now</a>.</p></div>`
+    : `<div class="btns">
       ${buttons}
-    </div>
+    </div>`}
   </div>
 </section>
 
@@ -475,7 +481,8 @@ function prune(dirName, keep) {
 
 function buildJobs() {
   const today = new Date().toISOString().slice(0, 10);
-  const all = loadJobs(today);
+  const every = loadJobs(today);
+  const all = every.filter((j) => !j.expired); /* open jobs: what the lists and sitemap show */
   const updated = newest(all);
 
   const cityPages = CITIES.map((c) => ({ ...c, url: `/jobs/${c.slug}/`, jobs: all.filter((j) => citiesOf(j).includes(c)) }))
@@ -508,17 +515,19 @@ function buildJobs() {
   }
 
   const used = { titles: new Set(), descs: new Set() };
-  for (const j of all) write(path.join("job", j.slug, "index.html"), jobPage(j, used, groups));
+  /* Every job keeps its page, open or closed; closed ones say so. */
+  for (const j of every) write(path.join("job", j.slug, "index.html"), jobPage(j, used, groups));
 
   prune("jobs", new Set([...cityPages, ...rolePages].map((p) => p.slug)));
-  prune("job", new Set(all.map((j) => j.slug)));
+  /* A job page goes only when its entry has been taken out of data/jobs.json. */
+  prune("job", new Set(every.map((j) => j.slug)));
 
   URLS = [
     { url: "/jobs/", priority: "0.8", freq: "daily", lastmod: updated },
     ...[...cityPages, ...rolePages].map((p) => ({ url: p.url, priority: "0.6", freq: "daily", lastmod: newest(p.jobs) })),
     ...all.map((j) => ({ url: j.url, priority: "0.5", freq: "weekly", lastmod: j.publishedDate })),
   ];
-  return 1 + cityPages.length + rolePages.length + all.length;
+  return 1 + cityPages.length + rolePages.length + every.length;
 }
 
 buildJobs.urls = () => URLS;
