@@ -181,7 +181,7 @@ const newest = (list) => list.reduce((m, j) => (j.publishedDate > m ? j.publishe
 /* The cross-site box: Jobjila's lists are local and non-IT, so point IT and
    role-based job seekers to rolebasedtraining.in. Small and inline. */
 const PROMO = `<aside class="job-promo">
-      <p><b>Looking for IT or role-based jobs?</b> Cloud, presales, QA, service delivery and trainer jobs, plus Job Ready training, are on <a href="${RBT_JOBS}" rel="noopener">RoleBasedTraining.in</a>.</p>
+      <p><b>Experienced in IT?</b> Cloud, presales, QA, service delivery and trainer jobs, plus Job Ready training, are on <a href="${RBT_JOBS}" rel="noopener">RoleBasedTraining.in</a>.</p>
     </aside>`;
 
 /* The promise every jobs page leads with. */
@@ -192,7 +192,7 @@ const USP = `<div class="job-usp">
       <ul>
         <li>Real HR contact on every job</li>
         <li>Talk and follow up directly</li>
-        <li>Checked and fresh jobs only</li>
+        <li>Fresh jobs added daily</li>
       </ul>
     </div>`;
 
@@ -238,7 +238,7 @@ function browse(groups, current) {
 }
 
 const COMMON_FAQS = [
-  { q: "What jobs does Jobjila list?", a: `Local, non-IT, fresher and walk-in jobs, each with the employer's own HR email, phone or apply link. IT and role-based jobs, such as cloud, presales and QA, are listed on <a href="${RBT_JOBS}" rel="noopener">RoleBasedTraining.in</a>.` },
+  { q: "What jobs does Jobjila list?", a: `Fresher jobs (IT included), local, non-IT and walk-in jobs, each with the employer's own HR email, phone or apply link. Experienced IT and role-based jobs, such as cloud, presales and QA, are listed on <a href="${RBT_JOBS}" rel="noopener">RoleBasedTraining.in</a>.` },
   { q: "Do I pay anything to apply?", a: "No. You apply directly to the employer. Nobody should ever ask you for money for a job, an interview or a registration. If anyone does, in our name or anyone else's, it is a fraud." },
   { q: "Is every job still open?", a: `Each job shows the date it was listed and leaves this list ${DEFAULT_DAYS} days later, or sooner if the employer gives a closing date. A role can still close earlier, so check with the employer when you apply.` },
 ];

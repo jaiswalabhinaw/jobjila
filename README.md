@@ -199,8 +199,9 @@ Platforms cache previews hard. After changing one, force a re-read via
 
 ## Jobs
 
-Jobjila lists **local, non-IT, fresher and walk-in jobs**. IT and role-based
-jobs (cloud, presales, QA, service delivery, trainer) go on
+Jobjila lists **fresher jobs (IT freshers too), local, non-IT and walk-in
+jobs**. Experienced IT and role-based jobs (cloud, presales, QA, service
+delivery, trainer) go on
 [rolebasedtraining.in](https://rolebasedtraining.in/job-search.html) instead.
 **Never put the same job on both sites**: Google shows only one copy and the
 other site's page is wasted. Every jobs page carries a small box pointing IT
