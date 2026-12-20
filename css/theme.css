@@ -233,9 +233,9 @@ section > .wrap { padding-block: clamp(3rem, 7vw, 5rem); }
   text-decoration: none; border-bottom: 1px solid var(--rule-soft);
 }
 
-/* Nine items need roughly 1200px before the logo and buttons; below that the
+/* Ten items need roughly 1250px before the logo and buttons; below that the
    menu button carries the whole nav instead of a cramped row. */
-@media (max-width: 77rem) {
+@media (max-width: 81rem) {
   .site-nav { display: none; }
   .nav-toggle { display: grid; }
 }
@@ -273,7 +273,7 @@ section > .wrap { padding-block: clamp(3rem, 7vw, 5rem); }
 /* Nine nav items, a search button and two buttons is a lot of row: the nav
    tightens first, then Get Started steps aside (the nav still reaches it). */
 @media (max-width: 100rem) { .site-nav a { padding-inline: .38rem; } }
-@media (max-width: 90rem) { .btn-get { display: none; } }
+@media (max-width: 93rem) { .btn-get { display: none; } }
 .btn-line { border-color: var(--rule); color: var(--ink); background: var(--card); }
 .btn-line:hover { border-color: var(--signal); color: var(--signal); }
 .btn-ondark { background: rgba(255,255,255,.1); color: #fff; border-color: rgba(255,255,255,.28); }
@@ -917,10 +917,10 @@ td a:hover, th a:hover { text-decoration: underline; }
 }
 .site-header .bar {
   /* Wider than --max on purpose: the reading column is 74rem, but the nav row
-     carries nine items, the logo lockup and three actions. Capped at 84rem so
+     carries ten items, the logo lockup and three actions. Capped at 89rem so
      the contents sit inside the pill instead of spilling past its edge — that
      spill is what pushed the page sideways on a ~1500px laptop. */
-  max-width: 86rem; margin-inline: auto;
+  max-width: 89rem; margin-inline: auto;
   background: var(--card);
   border: 1px solid var(--glass-edge); border-radius: 999px;
   box-shadow: var(--sh-2);
@@ -1538,3 +1538,21 @@ form input::placeholder, form textarea::placeholder { color: var(--slate-2); }
 .story-who { font-size: var(--s--1); }
 .story-who b { color: var(--ink); font-family: var(--f-sans); font-weight: 650; }
 .story-cta { background: var(--sunk); }
+
+/* ---------- jobs page (/jobs/, js/jobs.js) ---------- */
+.job-filters {
+  display: grid; gap: 1rem; margin-bottom: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+.jf-field { display: grid; gap: .35rem; }
+.jf-field label { font-family: var(--f-sans); font-size: var(--s--1); font-weight: 600; color: var(--ink); }
+.jf-field input, .jf-field select {
+  font: inherit; font-size: var(--s-0); padding: .65rem .85rem;
+  border: 1px solid var(--rule); border-radius: 12px;
+  background: var(--card); color: var(--ink); width: 100%;
+}
+.jf-field input:focus, .jf-field select:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.job-count { margin-bottom: 1.25rem; }
+.job-card .job-co { font-family: var(--f-sans); font-weight: 600; color: var(--slate); }
+.job-card .card-cta { align-items: center; justify-content: space-between; gap: .75rem; margin-top: .5rem; }
+.job-card .card-cta .btn { flex: none; }

@@ -1104,7 +1104,8 @@ function forCandidates() {
     <h1>You will never pay us a rupee</h1>
     <p>Not for a job, an interview, a placement, a CV review or a "registration". Employers pay us to fill their roles. That is the whole business model, and this page exists so you can hold us to it.</p>
     <div class="btns">
-      <a class="btn btn-lg" href="/submit-resume/" style="background:#0e9384;color:#fff;border:none;">Submit Your Resume</a>
+      <a class="btn btn-lg" href="/jobs/" style="background:#0e9384;color:#fff;border:none;">See latest jobs</a>
+      <a class="btn btn-line btn-lg" href="/submit-resume/">Submit Your Resume</a>
       <a class="btn btn-wa btn-lg" href="${wa("Hi Jobjila, I am looking for a role.\n\nName:\nCurrent role:\nSkills:\nNotice period:\nLocation:")}" target="_blank" rel="noopener">${WA_ICON}<span>Send us your CV</span></a>
       <a class="btn btn-line btn-lg" href="/recruitment/">Hiring instead?</a>
     </div>
@@ -1157,6 +1158,77 @@ function forCandidates() {
     </div>
   </div>
 </section>
+` + footer();
+}
+
+/* ============================== JOBS ============================== */
+
+/* The job list itself lives in rolebasedtraining.in's jobs.json, which is
+   updated every morning. This page reads that file in the browser
+   (js/jobs.js), so a new job shows here and there at the same moment with
+   nothing copied. Each card opens the job's own page on rolebasedtraining.in.
+   Deliberately NO JobPosting schema here: the same job on two domains reads
+   to Google as a duplicate, so the schema stays on rolebasedtraining.in only. */
+const JOBS_SOURCE = "https://rolebasedtraining.in";
+
+function jobs() {
+  const t = trail("Jobs", "/jobs/");
+  const faqs = [
+    { q: "Where do these jobs come from?", a: `They are collected every morning from public hiring posts where the employer or recruiter shares a contact, and listed on <a href="${JOBS_SOURCE}/job-search.html" rel="noopener">rolebasedtraining.in</a>. Each card opens the full job page there, with the HR contact and how to apply.` },
+    { q: "Do I pay anything to apply?", a: "No. You apply directly to the employer. Nobody should ever ask you for money for a job, an interview or a registration. If anyone does, in our name or anyone else's, it is a fraud." },
+    { q: "Is every job still open?", a: "Each job shows the date it was listed, and old jobs are taken down regularly. A role can still close before that, so check with the employer when you apply." },
+  ];
+  return head({
+    title: "Latest Jobs with Direct HR Contact | Jobjila",
+    description: "Fresh jobs added every morning, each with the employer's own HR contact. Filter by role, city and experience, then apply directly. Free, no fee ever.",
+    canonical: "/jobs/",
+    extraLd: [orgLd, breadcrumbLd(t), faqLd(faqs)],
+    track: "consult",
+  }) + `
+<section class="page-hero" data-pillar="talent">
+  <div class="wrap">
+    ${crumb(t)}
+    <span class="eyebrow">Jobs</span>
+    <h1>Latest jobs, with the HR contact</h1>
+    <p>New openings every morning, each with the employer's own email or phone. Filter, open the job, and apply directly. Free, and it always will be.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <form class="job-filters" id="jobFilters" role="search" aria-label="Filter jobs">
+      <div class="jf-field">
+        <label for="jfRole">Role or skill</label>
+        <input type="search" id="jfRole" placeholder="e.g. cloud, HR, sales" autocomplete="off">
+      </div>
+      <div class="jf-field">
+        <label for="jfCity">City</label>
+        <select id="jfCity"><option value="">All cities</option></select>
+      </div>
+      <div class="jf-field">
+        <label for="jfExp">Experience</label>
+        <select id="jfExp">
+          <option value="">Any experience</option>
+          <option value="fresher">Fresher (0&ndash;1 year)</option>
+          <option value="1-3">1&ndash;3 years</option>
+          <option value="3-5">3&ndash;5 years</option>
+          <option value="5+">5+ years</option>
+        </select>
+      </div>
+    </form>
+    <p class="job-count small muted" id="jobCount" aria-live="polite">Loading jobs&hellip;</p>
+    <div class="cards" id="jobList" data-source="${JOBS_SOURCE}"></div>
+    <noscript><p>Turn on JavaScript to see the list here, or <a href="${JOBS_SOURCE}/job-search.html">see all jobs on rolebasedtraining.in</a>.</p></noscript>
+    <p class="small muted" style="margin-top:2rem">Jobs are listed on <a href="${JOBS_SOURCE}/job-search.html" rel="noopener">rolebasedtraining.in</a> and shown here as they are. We do not charge candidates anything, ever. <a href="/for-candidates/">How we work with candidates</a>.</p>
+  </div>
+</section>
+
+<section class="sunk">
+  <div class="wrap">
+    ${faqBlock(faqs, "Questions about these jobs").replace('style="margin-top:3rem"', "")}
+  </div>
+</section>
+<script src="/js/jobs.js" defer></script>
 ` + footer();
 }
 
@@ -1570,6 +1642,7 @@ module.exports = function buildPages() {
   write(path.join("it-support", "index.html"), itSupport());
   write(path.join("recruitment", "index.html"), recruitment());
   write(path.join("for-candidates", "index.html"), forCandidates());
+  write(path.join("jobs", "index.html"), jobs());
   write(path.join("network", "index.html"), network());
   write(path.join("about", "index.html"), about());
   write(path.join("contact", "index.html"), contact());

@@ -254,6 +254,7 @@ const NAV = [
   { href: "/it-advisory/", label: "Consulting" },
   { href: "/recruitment/", label: "Talent &amp; Hiring" },
   { href: "/training/", label: "Training" },
+  { href: "/jobs/", label: "Jobs" },
   { href: "/partners/", label: "Partner Network" },
   { href: "/portfolio/", label: "Portfolio" },
   { href: "/blog/", label: "Resources" },
