@@ -205,6 +205,7 @@ function card(j) {
   const attrs = [
     `data-city="${esc(citiesOf(j).map((c) => c.slug).join(" "))}"`,
     `data-q="${esc([j.title, j.company, j.skills, j.category, j.location].join(" ").toLowerCase())}"`,
+    `data-date="${esc(j.publishedDate)}"`,
     r ? `data-ylo="${r[0]}" data-yhi="${r[1] === Infinity ? "inf" : r[1]}"` : "",
   ].filter(Boolean).join(" ");
   return `<article class="course-card job-card" ${attrs}>
@@ -291,6 +292,22 @@ function jobsHub(all, groups, updated) {
           <option value="5+">5+ years</option>
         </select>
       </div>
+      <div class="jf-field">
+        <label for="jfSort">Sort by date</label>
+        <select id="jfSort">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+        </select>
+      </div>
+      <div class="jf-field">
+        <label for="jfDate">Posted on (calendar)</label>
+        <div class="jf-date">
+          <input type="date" id="jfDate" aria-describedby="jfDateHint">
+          <button type="button" class="chip chip-line" id="jfToday">Today</button>
+          <button type="button" class="chip chip-line" id="jfDateClear">All dates</button>
+        </div>
+        <span class="small muted" id="jfDateHint">Pick a date to see only the jobs posted that day.</span>
+      </div>
     </form>
     <p class="job-count small muted" id="jobCount" aria-live="polite">${all.length} ${all.length === 1 ? "job" : "jobs"}${updated ? `, updated ${esc(fmtDate(updated))}` : ""}</p>
     <div class="cards" id="jobList">
@@ -306,7 +323,7 @@ function jobsHub(all, groups, updated) {
     ${faqBlock(COMMON_FAQS, "Questions about these jobs").replace('style="margin-top:3rem"', "")}
   </div>
 </section>
-<script src="/js/jobs.js" defer></script>
+<script src="/js/jobs.js?v=20261222" defer></script>
 ` + footer();
 }
 

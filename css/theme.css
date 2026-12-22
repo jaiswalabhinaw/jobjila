@@ -1553,6 +1553,9 @@ form input::placeholder, form textarea::placeholder { color: var(--slate-2); }
 }
 .jf-field input:focus, .jf-field select:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
 .job-count { margin-bottom: 1.25rem; }
+.jf-date { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.jf-date input { flex: 1 1 9rem; min-width: 0; }
+.jf-date button { cursor: pointer; font: inherit; font-size: var(--s--1); }
 .job-card .job-co { font-family: var(--f-sans); font-weight: 600; color: var(--slate); }
 .job-card .card-cta { align-items: center; justify-content: space-between; gap: .75rem; margin-top: .5rem; }
 .job-card .card-cta .btn { flex: none; }
