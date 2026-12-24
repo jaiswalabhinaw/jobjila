@@ -13,6 +13,7 @@ jobs:
   content-quality-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Triggered by workflow-file updates only; this audit does not edit site content.
     steps:
       - uses: actions/checkout@v4
       - name: Audit titles, descriptions, headings and metadata
