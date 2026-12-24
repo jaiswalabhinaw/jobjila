@@ -50,19 +50,13 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://jobjila.com/jobs/gurugram/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
     <loc>https://jobjila.com/jobs/hyderabad/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -80,7 +74,7 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/mumbai/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -97,14 +91,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://jobjila.com/jobs/remote/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://jobjila.com/jobs/fresher/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://jobjila.com/jobs/walk-in/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -116,21 +116,39 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/pharma/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://jobjila.com/jobs/healthcare/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://jobjila.com/jobs/non-it/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/tech-mahindra-domestic-voice-hyderabad/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/arni-medica-injection-molding-engineer/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/arni-medica-rnd-scientist-reagents/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/nexiotron-software-engineer-full-stack-hyderabad/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://jobjila.com/job/assetze-creative-content-associate-bengaluru/</loc>
@@ -146,12 +164,6 @@
   </url>
   <url>
     <loc>https://jobjila.com/job/assetze-marketing-intern-bengaluru/</loc>
-    <lastmod>2026-12-23</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jobjila.com/job/tata-1mg-pharmacist-gurugram/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -218,12 +230,6 @@
   </url>
   <url>
     <loc>https://jobjila.com/job/tech-mahindra-customer-support-bhubaneswar/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jobjila.com/job/tech-mahindra-inbound-voice-navi-mumbai/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
