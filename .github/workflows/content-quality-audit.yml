@@ -13,6 +13,7 @@ jobs:
   content-quality-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Re-run public sitemap-only SEO metadata scan.
     # Triggered by workflow-file updates only; this audit does not edit site content.
     steps:
       - uses: actions/checkout@v4
