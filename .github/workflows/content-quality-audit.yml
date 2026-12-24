@@ -50,6 +50,7 @@ jobs:
               return re.sub(r'\\s+',' ',unicodedata.normalize('NFKC',s or '').strip()).casefold()
           from urllib.parse import urlsplit, unquote
           import xml.etree.ElementTree as ET
+          # Scope findings to sitemap-listed pages to avoid backup and redirect-stub false positives.
           domain=open('CNAME',encoding='utf-8').read().strip() if os.path.isfile('CNAME') else ''
           sitemap_urls=[]
           try:
