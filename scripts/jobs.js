@@ -162,12 +162,13 @@ function loadJobs(today) {
     };
     if (!j.title || !j.company || !j.location || !j.publishedDate) continue;
     if (!j.email && !j.phone && !j.applyUrl) continue; /* a job nobody can apply to is not listed */
-    // Preserve a supplied closing date; otherwise keep the listing live for 30 days
-    // from portal publication. This is a portal expiry policy, not an employer promise.
-    j.validThrough = DATE.test(str(raw.employerClosingDate)) ? str(raw.employerClosingDate)
-      : (DATE.test(str(raw.validThrough)) ? str(raw.validThrough) : addDays(j.publishedDate, DEFAULT_DAYS));
-    j.expired = j.validThrough < today;
+    // Employer-provided closing dates take precedence. Preserve an existing
+    // closing date for walk-in events; other legacy validThrough values were
+    // portal defaults and are replaced with the 30-day listing window.
     j.walkIn = raw.walkIn === true || /walk[\s-]?in/i.test(`${j.title} ${j.description}`);
+    j.validThrough = DATE.test(str(raw.employerClosingDate)) ? str(raw.employerClosingDate)
+      : (j.walkIn && DATE.test(str(raw.validThrough)) ? str(raw.validThrough) : addDays(j.publishedDate, DEFAULT_DAYS));
+    j.expired = j.validThrough < today;
     /* slug: given, or taken from a rolebasedtraining-style detailUrl, or built from company + title */
     const fromDetail = (str(raw.detailUrl).match(/^jobs\/([a-z0-9-]+)\.html$/) || [])[1];
     let slug = slugify(str(raw.slug) || fromDetail || `${j.company} ${j.title}`);
