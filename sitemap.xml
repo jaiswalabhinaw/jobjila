@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
@@ -91,6 +91,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://jobjila.com/jobs/kolkata/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://jobjila.com/jobs/chandigarh/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
@@ -110,13 +116,13 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/fresher/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://jobjila.com/jobs/walk-in/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -134,9 +140,15 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/non-it/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/tech-mahindra-customer-support-associate-kolkata/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://jobjila.com/job/hitachi-azure-presales/</loc>
@@ -253,18 +265,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://jobjila.com/job/sagility-international-non-voice-coimbatore/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jobjila.com/job/tech-mahindra-international-voice-bengaluru/</loc>
-    <lastmod>2026-12-19</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://jobjila.com/job/tech-mahindra-customer-support-bhubaneswar/</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
@@ -278,12 +278,6 @@
   </url>
   <url>
     <loc>https://jobjila.com/job/eclerx-customer-care-chandigarh/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jobjila.com/job/hexaware-voice-non-voice-support-chennai/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
