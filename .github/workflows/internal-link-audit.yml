@@ -13,6 +13,7 @@ jobs:
   internal-link-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Trigger corrected base-aware internal link audit.
     # Trigger the corrected base-URL-aware audit.
     steps:
       - uses: actions/checkout@v4
