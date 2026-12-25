@@ -31,7 +31,7 @@ const {
 
 const DATA = path.join(ROOT, "data", "jobs.json");
 const RBT_JOBS = "https://rolebasedtraining.in/job-search.html";
-const DEFAULT_DAYS = 30; // Portal default listing window; genuine supplied closing dates take precedence.
+const DEFAULT_DAYS = 30; // Portal default listing window; genuine supplied closing dates take precedence. Generator changes trigger a rebuild.
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /* Cities matched against the free-text location. Order matters: Greater Noida
