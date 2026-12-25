@@ -31,7 +31,7 @@ const {
 
 const DATA = path.join(ROOT, "data", "jobs.json");
 const RBT_JOBS = "https://rolebasedtraining.in/job-search.html";
-const DEFAULT_DAYS = 15;
+const DEFAULT_DAYS = 30;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /* Cities matched against the free-text location. Order matters: Greater Noida
@@ -157,10 +157,15 @@ function loadJobs(today) {
       phone: str(raw.phone, 40).replace(/[^\d+\s()-]/g, "").trim(),
       applyUrl: /^https:\/\/[^\s"'<>]+$/.test(str(raw.applyUrl)) ? str(raw.applyUrl) : "",
       publishedDate: DATE.test(str(raw.publishedDate)) ? str(raw.publishedDate) : (DATE.test(str(raw.postedDate)) ? str(raw.postedDate) : ""),
+      // Keep portal listing date separate from the employer's verified original post date.
+      originalPostedDate: DATE.test(str(raw.originalPostedDate)) ? str(raw.originalPostedDate) : "",
     };
     if (!j.title || !j.company || !j.location || !j.publishedDate) continue;
     if (!j.email && !j.phone && !j.applyUrl) continue; /* a job nobody can apply to is not listed */
-    j.validThrough = DATE.test(str(raw.validThrough)) ? str(raw.validThrough) : addDays(j.publishedDate, DEFAULT_DAYS);
+    // Preserve a supplied closing date; otherwise keep the listing live for 30 days
+    // from portal publication. This is a portal expiry policy, not an employer promise.
+    j.validThrough = DATE.test(str(raw.employerClosingDate)) ? str(raw.employerClosingDate)
+      : (DATE.test(str(raw.validThrough)) ? str(raw.validThrough) : addDays(j.publishedDate, DEFAULT_DAYS));
     j.expired = j.validThrough < today;
     j.walkIn = raw.walkIn === true || /walk[\s-]?in/i.test(`${j.title} ${j.description}`);
     /* slug: given, or taken from a rolebasedtraining-style detailUrl, or built from company + title */
@@ -387,7 +392,7 @@ function jobLd(j) {
       .split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")
       + (j.skills ? `<p>Skills: ${esc(j.skills)}</p>` : "")
       + (j.experience ? `<p>Experience: ${esc(j.experience)}</p>` : ""),
-    datePosted: j.publishedDate,
+    datePosted: j.originalPostedDate,
     validThrough: `${j.validThrough}T23:59:59+05:30`,
     hiringOrganization: { "@type": "Organization", name: j.company },
     identifier: { "@type": "PropertyValue", name: "Jobjila", value: j.slug },
@@ -462,7 +467,7 @@ function jobPage(j, used, groups) {
     title, description, canonical: j.url,
     /* A closed job keeps its page but loses the JobPosting schema, so Google
        Jobs stops showing it. */
-    extraLd: j.expired ? [orgLd, breadcrumbLd(t)] : [orgLd, breadcrumbLd(t), jobLd(j)],
+    extraLd: (j.expired || !j.originalPostedDate) ? [orgLd, breadcrumbLd(t)] : [orgLd, breadcrumbLd(t), jobLd(j)],
     track: "consult",
   }) + `
 <section class="page-hero" data-pillar="talent">
