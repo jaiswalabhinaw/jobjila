@@ -53,6 +53,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git commit -m "Rebuild job pages"
+          # The full-site build can leave unrelated generated files unstaged.
+          # Keep the committed job pages/sitemap, temporarily stash other build output,
+          # then rebase and publish the targeted commit.
+          git stash push --include-untracked -m "unrelated generated build leftovers"
           git pull --rebase origin main
           git push
           # Pushes made by this workflow's token may not start a Pages build on
