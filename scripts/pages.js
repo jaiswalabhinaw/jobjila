@@ -774,7 +774,7 @@ function legalPage({ slug, title, description, heading, blurb, body }) {
 
 const refundPolicy = () => legalPage({
   slug: "refund-policy",
-  title: "Refund Policy",
+  title: "Refund Policy: Course Fees & Cancellations",
   description: `First class free, ${inr(site.pricing.bookingAmount)} booking fully refundable, and a ${site.pricing.refundDays}-day refund window after you pay. Full refund if we cancel a batch.`,
   heading: "Refund Policy",
   blurb: "What you can get back, when, and how long it takes. Written plainly, because a refund policy nobody can understand is not a refund policy.",
@@ -812,7 +812,7 @@ const refundPolicy = () => legalPage({
 
 const terms = () => legalPage({
   slug: "terms",
-  title: "Terms of Service",
+  title: "Terms of Service: Training & Consulting",
   description: "Jobjila terms of service covering training enrolment, consulting engagements, payments, conduct and the limits of what we promise.",
   heading: "Terms of Service",
   blurb: "The terms you agree to when you enrol on a course or engage us for consulting work.",
@@ -857,13 +857,13 @@ const terms = () => legalPage({
 
 const privacy = () => legalPage({
   slug: "privacy",
-  title: "Privacy Policy",
+  title: "Privacy Policy: Data Collection & Your Rights",
   description: "What personal data Jobjila collects, why, how long we keep it and how to have it deleted. We do not sell data and run no advertising trackers.",
   heading: "Privacy Policy",
   blurb: "What we collect, why, and how to have it removed. We do not sell your data and we do not run advertising trackers on this site.",
   body: `
     <h2>1. What we collect</h2>
-    <p>Only what you send us. If you message us on WhatsApp, call, or email, we hold that conversation and whatever you chose to include in it — typically your name, city, and what you are interested in. This website has no contact form and no account system.</p>
+    <p>Only what you send us. If you message us on WhatsApp, call, or email, we hold that conversation and whatever you chose to include in it — typically your name, city, and what you are interested in. If you use a form on this site (enquiry, newsletter or resume submission), we receive what you enter in it, including any resume you attach. This website has no account system.</p>
 
     <h2>2. Why we hold it</h2>
     <p>To answer your enquiry, to run your enrolment if you join a course, and to meet accounting obligations on any payment you make.</p>
@@ -880,7 +880,7 @@ const privacy = () => legalPage({
     </ul>
 
     <h2>5. Third parties</h2>
-    <p>Messages you send reach us through WhatsApp, which is operated by Meta under its own privacy policy. This site loads fonts from Google Fonts, which means Google's servers see the request.${GA_ID ? " Page views are measured with Google Analytics, as described above." : ""} It is hosted on GitHub Pages, which keeps standard server logs. We use no other third-party services on this site.</p>
+    <p>Messages you send reach us through WhatsApp, which is operated by Meta under its own privacy policy. Forms on this site are delivered to our email by FormSubmit (formsubmit.co), which processes what you enter and any file you attach. This site loads fonts from Google Fonts, which means Google's servers see the request.${GA_ID ? " Page views are measured with Google Analytics, as described above." : ""} It is hosted on GitHub Pages, which keeps standard server logs. We use no other third-party services on this site.</p>
 
     <h2>6. How long we keep it</h2>
     <p>Enquiries that do not become enrolments are deleted within 12 months. Records relating to a payment are kept as long as Indian accounting and tax rules require.</p>

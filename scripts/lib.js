@@ -341,7 +341,7 @@ function footer() {
   const phone = "+91 " + site.whatsapp.slice(2, 7) + " " + site.whatsapp.slice(7);
   const links = [
     ["/", "Home"], ["/solutions/", "Solutions"], ["/it-advisory/", "Consulting"],
-    ["/recruitment/", "Talent &amp; Hiring"], ["/training/", "Training"],
+    ["/recruitment/", "Talent &amp; Hiring"], ["/training/", "Training"], ["/locations/", "Locations"],
     ["/partners/", "Partner Network"], ["/portfolio/", "Portfolio"],
     ["/blog/", "Resources"], ["/about/", "About"], ["/contact/", "Contact"],
   ];
