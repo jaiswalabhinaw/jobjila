@@ -24,6 +24,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const jobGuide = require("./job-guide");
 const {
   ROOT, site, esc, write, fmtDate, head, footer, crumb, faqBlock,
   orgLd, breadcrumbLd, faqLd, TITLE_MAX,
@@ -151,6 +152,8 @@ function loadJobs(today) {
       skills: str(raw.skills, 300),
       category: str(raw.category, 40),
       description: str(raw.description, 4000),
+      summary: str(raw.summary, 600),
+      whoShouldApply: str(raw.whoShouldApply, 400),
       salary: str(raw.salary, 80),
       employmentType: str(raw.employmentType, 20).toUpperCase(),
       email: /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(str(raw.email)) ? str(raw.email) : "",
@@ -499,6 +502,7 @@ function jobPage(j, used, groups) {
       </dl>
       ${j.description ? `<div class="stack"><h2>About the job</h2>${j.description.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     </div>
+    ${j.expired ? "" : `<div class="stack" style="margin-top:2.5rem">${jobGuide(j, esc)}</div>`}
     ${related.length ? `<h2 style="margin-top:2.5rem">More jobs nearby</h2>
     <div class="cards">
       ${related.map(card).join("\n      ")}
