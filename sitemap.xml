@@ -50,13 +50,19 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jobjila.com/jobs/noida/</loc>
     <lastmod>2026-12-24</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/jobs/delhi/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -74,7 +80,7 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/bengaluru/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -92,19 +98,19 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/kolkata/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/jobs/ahmedabad/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://jobjila.com/jobs/chandigarh/</loc>
     <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://jobjila.com/jobs/bhubaneswar/</loc>
-    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -116,13 +122,13 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/fresher/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://jobjila.com/jobs/walk-in/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -134,15 +140,57 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/pharma/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/jobs/healthcare/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://jobjila.com/jobs/non-it/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/lupin-apprentice-packing-production-warehouse/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/iqvia-clinical-data-coder-kolkata-thane-bengaluru/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/encube-ethicals-iti-operator-pithampur/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/iqvia-operations-specialist-pharmacovigilance-kolkata-kochi/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/awinsa-pharmacovigilance-medical-information-delhi-ncr/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/aculife-healthcare-qc-qa-walk-in-ahmedabad/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
   </url>
   <url>
     <loc>https://jobjila.com/job/tech-mahindra-customer-support-associate-kolkata/</loc>
@@ -261,12 +309,6 @@
   <url>
     <loc>https://jobjila.com/job/metrochem-api-unit4-production-vizag/</loc>
     <lastmod>2026-12-20</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jobjila.com/job/tech-mahindra-customer-support-bhubaneswar/</loc>
-    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
