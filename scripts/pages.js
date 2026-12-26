@@ -79,6 +79,15 @@ function home() {
     canonical: "/",
     extraLd: [orgLd, personLd, websiteLd],
   }) + `
+<div class="wrap" id="presales-course" style="padding-block:1.25rem">
+  <div style="background:#09243b;color:#fff;border-radius:18px;padding:clamp(1.75rem,5vw,3.5rem) 1.25rem;text-align:center">
+    <p style="margin:0 auto;max-width:none;color:#92e9d7;font-weight:700;text-align:center">New course</p>
+    <h2 style="margin:.6rem 0;color:#fff;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.15">Presales Masterclass: <span style="color:#92e9d7">Recorded + Live Training</span></h2>
+    <p style="margin:0 auto 1.4rem;max-width:40rem;color:#dbe6e3">7 modules and 47 lessons on qualification, cloud adoption, data centre design and sizing, RFP and pricing. The first lesson is free. Delivered on RoleBasedTraining.in.</p>
+    <a class="btn btn-lg" style="background:#92e9d7;color:#09243b" href="https://rolebasedtraining.in/course/">Enroll Now <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</div>
+
 <div class="hero">
   <div class="wrap">
    <div class="hero-split">
