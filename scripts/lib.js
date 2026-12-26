@@ -266,7 +266,7 @@ const SEARCH_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none"
 /* The wordmark: a "J" glyph plus the descriptor line, used in header and footer. */
 const LOGO_MARK = `<svg viewBox="0 0 30 34" width="27" height="31" fill="none" aria-hidden="true"><path d="M20 2h7v20a10 10 0 0 1-10 10 10 10 0 0 1-9.4-6.6l6-2.2A3.6 3.6 0 0 0 17 25.6c2 0 3-1.3 3-3.6V2Z" fill="currentColor"/><circle cx="6.5" cy="6.5" r="4.5" fill="currentColor"/></svg>`;
 
-function head({ title, description, canonical, extraLd = [], ogImage, track, ogType = "website", published, modified }) {
+function head({ title, description, canonical, extraLd = [], ogImage, track, ogType = "website", published, modified, noindex = false }) {
   const url = site.url + canonical;
   const image = site.url + (ogImage || "/assets/og/default.jpg");
   const artMeta = ogType === "article"
@@ -282,7 +282,7 @@ function head({ title, description, canonical, extraLd = [], ogImage, track, ogT
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(url)}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"}">
 
 <meta property="og:type" content="${esc(ogType)}">
 <meta property="og:site_name" content="${esc(site.name)}">

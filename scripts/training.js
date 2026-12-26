@@ -299,6 +299,7 @@ function cityPage(c, city) {
   const priceAskHref = waPriceAsk(c.name);
 
   return head({
+    noindex: true,
     title: fit(`${c.short} Training in ${city.name} — Fees & Syllabus`, `${c.short} Training in ${city.name}`),
     description: `${c.short} training for ${city.name}. ${c.duration}, live online, first class free. Syllabus and the ${city.name} hiring picture.`,
     canonical: url,
@@ -402,5 +403,4 @@ module.exports = function buildTraining() {
 module.exports.urls = () => [
   { url: "/training/", priority: "0.9", freq: "weekly" },
   ...openCourses.map((c) => ({ url: `/training/${c.slug}/`, priority: "0.9", freq: "monthly" })),
-  ...openCourses.flatMap((c) => cities.map((city) => ({ url: `/training/${c.slug}/${city.slug}/`, priority: "0.8", freq: "monthly" }))),
 ];
