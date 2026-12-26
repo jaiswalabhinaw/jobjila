@@ -119,7 +119,7 @@ function home() {
   </div>
 </section>
 
-<section class="sunk">
+${require("../data/videos.json").home}<section class="sunk">
   <div class="wrap">
     <div class="howit">
       <div class="howit-top">
