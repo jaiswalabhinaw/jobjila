@@ -82,7 +82,7 @@ function articlePage(a) {
     ogType: "article",
     published: a.published,
     modified: a.updated || a.published,
-    extraLd: [orgLd, personLd, articleLd(a), breadcrumbLd(t), faqLd(a.faqs)],
+    extraLd: [orgLd, ...(a.team ? [] : [personLd]), articleLd(a), breadcrumbLd(t), faqLd(a.faqs)],
     track: a.track,
   }) + `
 <article>
@@ -93,7 +93,7 @@ function articlePage(a) {
     <h1>${esc(a.title)}</h1>
     <p class="lede">${esc(a.excerpt)}</p>
     <p class="byline">
-      By <a href="/about/">${esc(site.founder.name)}</a>, ${esc(site.founder.role)}
+      By <a href="/about/">${a.team ? "the Jobjila team" : `${esc(site.founder.name)}</a>, ${esc(site.founder.role)}`}${a.team ? "</a>" : ""}
       <span aria-hidden="true">&middot;</span>
       <time datetime="${esc(a.published)}">${esc(fmtDate(a.published))}</time>
       <span aria-hidden="true">&middot;</span>
@@ -143,12 +143,12 @@ function articlePage(a) {
           </ul>
         </div>` : ""}
 
-        <div class="panel">
+        ${a.team ? "" : `<div class="panel">
           <h3>Written by</h3>
           <div class="who"><h4>${esc(site.founder.name)}</h4><span class="role">${esc(site.founder.role)}, ${esc(site.name)}</span></div>
           <p class="small muted">${esc(site.founder.bio)}</p>
           <p class="small muted"><a href="/about/">About Jobjila</a></p>
-        </div>
+        </div>`}
 
         <div class="panel">
           <h3>More guides</h3>

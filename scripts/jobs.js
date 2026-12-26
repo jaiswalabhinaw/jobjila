@@ -191,7 +191,8 @@ const newest = (list) => list.reduce((m, j) => (j.publishedDate > m ? j.publishe
 
 /* The cross-site box: Jobjila's lists are local and non-IT, so point IT and
    role-based job seekers to rolebasedtraining.in. Small and inline. */
-const PROMO = `<aside class="job-promo">
+const JOIN = site.groupLink ? `<p><a class="btn btn-wa btn-lg" href="${esc(site.groupLink)}" target="_blank" rel="noopener">Join our WhatsApp group for daily jobs</a></p>` : "";
+const PROMO = JOIN + `<aside class="job-promo">
       <p><b>Experienced in IT?</b> Cloud, presales, QA, service delivery and trainer jobs, plus Job Ready training, are on <a href="${RBT_JOBS}" rel="noopener">RoleBasedTraining.in</a>.</p>
     </aside>`;
 

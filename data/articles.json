@@ -1617,6 +1617,173 @@
       "published": "2026-08-29",
       "updated": "2026-08-29",
       "cardLabel": "Career change"
+    },
+    {
+      "track": "consult",
+      "published": "2026-12-26",
+      "team": true,
+      "relatedCourses": [
+        "spoken-english-interview"
+      ],
+      "slug": "walk-in-interview-checklist",
+      "title": "Walk-in interview: what to carry and what to ask",
+      "seoTitle": "Walk-in Interview Checklist",
+      "metaDescription": "What to carry to a walk-in interview, how to prepare in one evening, what to ask HR and how to spot a fake job offer.",
+      "excerpt": "A walk-in is quick. A little preparation the evening before puts you ahead of most people in the queue.",
+      "readMins": 3,
+      "tags": [
+        "Walk-in",
+        "Freshers",
+        "Interview"
+      ],
+      "keywords": [
+        "walk in interview documents",
+        "walk in interview tips",
+        "fresher walk in"
+      ],
+      "intro": "Walk-in drives see many candidates in a few hours. These steps help you look ready and protect you from fake offers.",
+      "sections": [
+        {
+          "h": "Before you go",
+          "p": [
+            "Check the date, time, venue and contact on the original job post, because drives get changed or closed."
+          ],
+          "list": [
+            "Call or email HR if anything is unclear",
+            "Plan the route and reach early",
+            "Read the job title and required experience again"
+          ]
+        },
+        {
+          "h": "What to carry",
+          "p": [
+            "Take originals and photocopies, unless the post says otherwise."
+          ],
+          "list": [
+            "Three or four copies of your resume",
+            "Government photo ID",
+            "Education mark sheets and certificates",
+            "Experience and salary slips if you have worked before",
+            "Two passport photos and a pen"
+          ]
+        },
+        {
+          "h": "Practise these answers",
+          "p": [
+            "Say them aloud once or twice the evening before."
+          ],
+          "list": [
+            "Introduce yourself in one minute",
+            "Why do you want this job?",
+            "Are you comfortable with the shift and location?",
+            "When can you join?"
+          ]
+        },
+        {
+          "h": "What to ask HR",
+          "p": [
+            "Ask politely before you accept anything."
+          ],
+          "list": [
+            "What is the in-hand salary and what is deducted?",
+            "What are the shift timings and weekly off?",
+            "Is it on the company's payroll or through a vendor?",
+            "When will the result be shared?"
+          ]
+        }
+      ],
+      "takeaways": [
+        "Confirm the drive is still on before travelling",
+        "Carry copies of your resume and ID",
+        "Never pay for a job, interview, uniform deposit or training to get selected"
+      ],
+      "faqs": [
+        {
+          "q": "Can freshers attend a walk-in?",
+          "a": "Yes, if the post says freshers can apply. Check the education requirement and passing year."
+        },
+        {
+          "q": "Should I pay a registration fee?",
+          "a": "No. A genuine employer does not charge candidates for a job or an interview."
+        }
+      ]
+    },
+    {
+      "track": "consult",
+      "published": "2026-12-26",
+      "team": true,
+      "relatedCourses": [
+        "spoken-english-interview"
+      ],
+      "slug": "how-to-email-hr-for-a-job",
+      "title": "How to email HR for a job, with a sample",
+      "seoTitle": "How to Email HR for a Job (Sample)",
+      "metaDescription": "Write a short job application email to HR: subject line, a sample you can copy, what to attach and when to follow up.",
+      "excerpt": "Most application emails are blank or one word long. A clear subject and five lines get read.",
+      "readMins": 3,
+      "tags": [
+        "Email",
+        "Resume",
+        "Freshers"
+      ],
+      "keywords": [
+        "email to hr for job",
+        "job application email sample",
+        "how to send resume to hr"
+      ],
+      "intro": "Many job posts give an HR email address. What you send decides whether your resume gets opened.",
+      "sections": [
+        {
+          "h": "The subject line",
+          "p": [
+            "Write the job title, your name and your experience. Example: Application for Data Entry Operator - Ravi Kumar - Fresher."
+          ]
+        },
+        {
+          "h": "A sample you can copy",
+          "p": [
+            "Dear Hiring Team,",
+            "I saw your opening for [job title] in [city] and would like to apply.",
+            "I have [education or experience]. My relevant skills are [two or three skills from the post].",
+            "I can join [when]. My resume is attached.",
+            "Thank you,",
+            "[Your name] | [Phone number]"
+          ]
+        },
+        {
+          "h": "Before you press send",
+          "p": [
+            "Check these once."
+          ],
+          "list": [
+            "Resume is attached as a PDF with your name in the file name",
+            "Every bracket in the sample is replaced",
+            "Phone number is correct",
+            "Do not send Aadhaar, PAN or bank details in the first email"
+          ]
+        },
+        {
+          "h": "Following up",
+          "p": [
+            "If you hear nothing, send one short follow-up after about a week. Apply to other openings in the meantime."
+          ]
+        }
+      ],
+      "takeaways": [
+        "Put the job title in the subject",
+        "Keep the email short and specific",
+        "Share ID and bank details only after you have verified the employer"
+      ],
+      "faqs": [
+        {
+          "q": "Can I send the same email to many companies?",
+          "a": "Use the same structure, but change the job title, company and skills each time."
+        },
+        {
+          "q": "Should I write on WhatsApp instead?",
+          "a": "Use the channel the job post asks for. If both are given, email keeps a clear record."
+        }
+      ]
     }
   ]
 }

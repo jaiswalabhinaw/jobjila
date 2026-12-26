@@ -198,7 +198,7 @@ const articleLd = (a) => ({
   image: `${site.url}/assets/blog/${a.slug}.jpg`,
   datePublished: a.published,
   dateModified: a.updated || a.published,
-  author: { "@id": site.url + "/#founder" },
+  author: { "@id": site.url + (a.team ? "/#organization" : "/#founder") },
   publisher: { "@id": site.url + "/#organization" },
   inLanguage: "en-IN",
   keywords: (a.keywords || []).join(", "),
