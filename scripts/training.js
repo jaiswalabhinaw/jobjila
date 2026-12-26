@@ -18,6 +18,7 @@ const {
   orgLd, personLd, breadcrumbLd, faqLd, courseLd,
 } = require("./lib");
 const { articlesForCourse, artUrl } = require("./blog");
+const VIDEOS = require("../data/videos.json").training;
 
 /** Guides panel — links each course to the informational pages that feed it. */
 function guidesPanel(c) {
@@ -182,6 +183,8 @@ function coursePage(c) {
     <div class="layout">
       <div>
         <p class="lede">${esc(c.intro)}</p>
+
+        ${VIDEOS[c.slug] ? `<section class="stack" style="margin-top:2.5rem" id="videos"><h2>Short videos on this</h2>${VIDEOS[c.slug]}</section>` : ""}
 
         <section class="stack" style="margin-top:2.5rem" id="syllabus">
           <h2>Syllabus</h2>

@@ -25,6 +25,7 @@
 const fs = require("fs");
 const path = require("path");
 const jobGuide = require("./job-guide");
+const jobShort = require("./job-short");
 const {
   ROOT, site, esc, write, fmtDate, head, footer, crumb, faqBlock,
   orgLd, breadcrumbLd, faqLd, TITLE_MAX,
@@ -503,7 +504,7 @@ function jobPage(j, used, groups) {
       </dl>
       ${j.description ? `<div class="stack"><h2>About the job</h2>${j.description.split(/\n+/).map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
     </div>
-    ${j.expired ? "" : `<div class="stack" style="margin-top:2.5rem">${jobGuide(j, esc)}</div>`}
+    ${j.expired ? "" : `<div class="stack" style="margin-top:2.5rem">${jobGuide(j, esc)}${jobShort(j)}</div>`}
     ${related.length ? `<h2 style="margin-top:2.5rem">More jobs nearby</h2>
     <div class="cards">
       ${related.map(card).join("\n      ")}
