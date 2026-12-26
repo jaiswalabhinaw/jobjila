@@ -1580,3 +1580,11 @@ form input::placeholder, form textarea::placeholder { color: var(--slate-2); }
 .job-usp p { margin: 0 0 .6rem; color: var(--slate); }
 .job-usp ul { margin: 0; padding-left: 1.1rem; display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; }
 .job-usp .job-usp-tag { font-family: var(--f-sans); font-weight: 600; color: var(--teal); margin-bottom: .5rem; }
+
+/* Free tool links: one tidy row under the header, in the page from the start so nothing jumps */
+.promo-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding: 1.75rem 1rem .75rem; }
+.promo-links a { padding: .4rem .8rem; background: #eaf2ff; color: #164b9c; border: 1px solid #c5d9f5; border-radius: 999px; font-weight: 700; font-size: .85rem; line-height: 1.4; text-decoration: none; }
+@media (max-width: 30rem) {
+  #career-kit-cta:not([style*="top"]) { bottom: 1.375rem !important; }
+  .site-footer { padding-bottom: 4.5rem; }
+}

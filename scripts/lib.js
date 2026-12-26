@@ -333,7 +333,8 @@ ${analyticsTag()}</head>
     </nav>
   </div>
 </header>
-<main id="main">`;
+<main id="main">
+<nav class="promo-links" aria-label="Free tools"><a id="career-roadmap-link" href="https://rolebasedtraining.in/career-roadmap.html">Free Career Growth Roadmap →</a><a id="daily-challenge-link" href="https://rolebasedtraining.in/daily-challenge.html">Daily IT Interview Challenge — Play Free →</a><a id="free-resume-checker-link" href="https://rolebasedtraining.in/resume-checker.html?source=jobjila">Free Resume &amp; ATS Readiness Checker →</a></nav>`;
 }
 
 function footer() {
