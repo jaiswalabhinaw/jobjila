@@ -28,7 +28,8 @@ for (const j of fresh) {
   const d = String(j.description || "");
   const words = d.split(/\s+/).filter(Boolean).length;
   for (const f of ["title", "company", "location", "experience", "description", "employmentType", "applyUrl"]) if (!j[f]) stop.push(`${f} is missing`);
-  if (!j.email && !j.phone) stop.push("no HR email or phone");
+  if (!j.email && !j.phone && !j.companyList) stop.push("no HR email or phone (only a job from a company's own career list may have just the apply link)");
+  if (j.companyList && !j.originalPostedDate) stop.push("a job from a company career list always has a posting date; fill originalPostedDate");
   if (j.applyUrl && !/^https:\/\//.test(j.applyUrl)) stop.push("applyUrl must start with https://");
   for (const f of ["publishedDate", "originalPostedDate", "employerClosingDate"]) if (j[f] && !DATE.test(j[f])) stop.push(`${f} must be YYYY-MM-DD`);
   if (j.originalPostedDate && j.originalPostedDate > j.publishedDate) stop.push("originalPostedDate is later than the day it was added here");

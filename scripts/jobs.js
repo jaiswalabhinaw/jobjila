@@ -169,6 +169,7 @@ function loadJobs(today) {
       salaryUnit: ["YEAR", "MONTH", "WEEK", "DAY", "HOUR"].includes(raw.salaryUnit) ? raw.salaryUnit : "",
       streetAddress: str(raw.streetAddress, 200),
       postalCode: /^[1-9]\d{5}$/.test(str(raw.postalCode)) ? str(raw.postalCode) : "",
+      companyList: str(raw.companyList, 80),
       originalPostedDate: DATE.test(str(raw.originalPostedDate)) ? str(raw.originalPostedDate) : "",
     };
     // The same job is on rolebasedtraining.in: people can still open it here, but only
@@ -221,7 +222,7 @@ const USP = `<div class="job-usp">
       </ul>
     </div>`;
 
-const SAFETY = `<p class="small muted" style="margin-top:2rem">Jobs are collected from public hiring posts where the employer shares a contact. Apply directly to the employer. Nobody should ask you for money for a job or an interview. We never charge candidates anything. <a href="/for-candidates/">How we work with candidates</a>.</p>`;
+const SAFETY = `<p class="small muted" style="margin-top:2rem">Jobs are collected from public hiring posts with an HR contact and from companies' own career pages. Apply directly to the employer. Nobody should ask you for money for a job or an interview. We never charge candidates anything. <a href="/for-candidates/">How we work with candidates</a>.</p>`;
 
 function card(j) {
   const r = yearRange(j.experience);
@@ -275,7 +276,7 @@ function jobsHub(all, groups, updated) {
   const t = [{ name: "Home", url: "/" }, { name: "Jobs", url: "/jobs/" }];
   return head({
     title: "Latest Jobs with Direct HR Contact | Jobjila",
-    description: "Local, non-IT, fresher and walk-in jobs added every morning, each with the employer's own HR contact. Filter by role, city and experience. Free to apply.",
+    description: "Local, non-IT, fresher and walk-in jobs added every morning, with the HR contact or company apply link. Filter by role, city and experience. Free to apply.",
     canonical: "/jobs/",
     extraLd: [orgLd, breadcrumbLd(t), faqLd(COMMON_FAQS)],
     track: "consult",
@@ -479,7 +480,7 @@ function jobPage(j, used, groups) {
     ...forms.map((f) => `${f}${sfx}`),
   ], used.titles, TITLE_MAX, (n) => `${cut(t2, TITLE_MAX - sfx.length - 4)} ${n}${sfx}`);
   const description = pickUnique([
-    cut(`${j.company} is hiring: ${j.title} in ${j.location}.${j.experience ? ` ${j.experience}.` : ""} Apply directly to HR, free.`, 160),
+    cut(`${j.company} is hiring: ${j.title} in ${j.location}.${j.experience ? ` ${j.experience}.` : ""} ${j.email || j.phone ? "Apply directly to HR, free." : "Apply on the company website, free."}`, 160),
   ], used.descs, 160, (n) => cut(`${j.company} is hiring: ${j.title} in ${j.location}. Listed ${j.publishedDate}, ref ${n}.`, 160));
 
   const subject = `Application for ${j.title} - ${j.company}`;
@@ -488,7 +489,7 @@ function jobPage(j, used, groups) {
     j.email ? `<a class="btn btn-lg" style="background:#0e9384;color:#fff;border:none;" href="mailto:${esc(j.email)}?subject=${encodeURIComponent(subject)}">Email your resume</a>` : "",
     j.phone ? `<a class="btn btn-line btn-lg" href="tel:${esc(j.phone.replace(/[^\d+]/g, ""))}">Call HR</a>` : "",
     wa ? `<a class="btn btn-wa btn-lg" href="https://wa.me/${wa}?text=${encodeURIComponent(`Hi, I saw the ${j.title} opening at ${j.company} on Jobjila and would like to apply.`)}" target="_blank" rel="noopener">WhatsApp HR</a>` : "",
-    j.applyUrl ? `<a class="btn btn-line btn-lg" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">Apply on the original listing</a>` : "",
+    j.applyUrl ? `<a class="btn btn-line btn-lg" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">${j.companyList ? "Apply on the company website" : "Apply on the original listing"}</a>` : "",
   ].filter(Boolean).join("\n      ");
   const shareText = `${j.title} at ${j.company}, ${city}\nApply directly to HR + training to crack the job\n${site.url}${j.url}`;
   const share = `<a class="btn btn-wa btn-lg" href="https://wa.me/?text=${encodeURIComponent(shareText)}" target="_blank" rel="noopener">Share on WhatsApp</a>`;
@@ -594,7 +595,7 @@ function buildJobs() {
       url: p.url, name: p.name, groups, list: p.jobs, eyebrow: "Jobs by city",
       h1: remote ? "Remote and work-from-home jobs" : `Jobs in ${p.name}, with the HR contact`,
       title: remote ? "Remote and Work-from-Home Jobs | Jobjila" : `Jobs in ${p.name} with Direct HR Contact | Jobjila`,
-      description: `${n} current ${n === 1 ? "job" : "jobs"} in ${p.name}, each with the employer's own HR email or phone. New jobs every morning. Free to apply, no fee ever.`,
+      description: `${n} current ${n === 1 ? "job" : "jobs"} in ${p.name}, with the HR contact or company apply link. New jobs every morning. Free to apply, no fee ever.`,
       intro: remote ? "Jobs you can do from home or with a remote option." : `Current openings in and around ${p.name}.`,
     }));
   }
@@ -604,7 +605,7 @@ function buildJobs() {
     write(path.join("jobs", p.slug, "index.html"), listPage({
       url: p.url, name: p.name, groups, list: p.jobs, eyebrow: "Jobs by kind",
       h1: p.h1, title: p.title, intro: p.intro,
-      description: `${n} current ${p.label} ${n === 1 ? "job" : "jobs"}, each with the employer's own HR contact. Updated every morning. Free to apply, no fee ever.`,
+      description: `${n} current ${p.label} ${n === 1 ? "job" : "jobs"}, with the HR contact or company apply link. Updated every morning. Free to apply, no fee ever.`,
     }));
   }
 

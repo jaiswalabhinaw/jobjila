@@ -12,9 +12,34 @@ Read this before adding any job to jobjila.com or rolebasedtraining.in.
 Never put the same job on both. If it is already on both, set `"mainOnRbt": true`
 on the Jobjila copy. Never delete old jobs.
 
+### Find jobs
+
+Both sites use the same finder, the same rules and the same checker. From the
+rolecraft-site folder, with both repositories side by side:
+
+```bash
+python3 scripts/find-jobs.py                         # 5 for rolebasedtraining.in
+python3 scripts/find-jobs.py --site jobjila --days 21 # 5 for jobjila.com
+python3 scripts/find-jobs.py --count 10              # a longer list
+python3 scripts/find-jobs.py --show URL              # full text of one job
+python3 scripts/find-jobs.py --closed --mark         # close jobs the company took down
+python3 scripts/find-jobs.py --site jobjila --closed --mark
+```
+
+It reads companies' own public career lists, so the posting date is real. Such a job
+needs no HR email: set `companyList` to the company name shown by the finder and put the
+company's job page in `applyUrl`. Run the two `--closed --mark` commands every day.
+Walk-ins and local jobs still come from the notice sites.
+
+### How many
+
+Post up to 10 jobs a day on each site, at most 2 from one company. Post fewer when fewer
+are good. Do not post every job the finder shows: each job needs its own written
+description, and many copied pages at once can hurt the whole site in Google.
+
 ### Daily mix
 
-Aim for this mix across the 10 daily jobs. If a type has no genuine fresh post that day,
+Aim for this mix for the first 5 jobs on each site. If a type has no genuine fresh post that day,
 use another type. Never lower the quality to fill a slot.
 
 | Site | Jobs | Types |
@@ -39,7 +64,8 @@ funded startup". Call a company a startup or funded only if the source says so.
 
 - Open the company or notice page itself. A search result snippet is not enough.
 - Take only what the source says. Never guess pay, dates, eligibility or duties.
-- Skip the job if there is no HR email or phone, if the last date has passed, or if
+- Skip the job if there is no HR email or phone (unless it is from a company's own career
+  list), if the last date has passed, or if
   anyone asks the candidate for money.
 
 ## 3. Fields
@@ -48,7 +74,8 @@ funded startup". Call a company a startup or funded only if the source says so.
 |---|---|
 | `title` | The real job title. Add `(Walk-in)` for a walk-in. No "urgent" or "hiring now" |
 | `company`, `location`, `experience`, `skills` | From the source |
-| `email` / `phone` | The HR contact the employer published. At least one |
+| `email` / `phone` | The HR contact the employer published. At least one, unless `companyList` is set |
+| `companyList` | Company name from the finder, only for jobs from its own career list |
 | `applyUrl` | The source page, `https://` |
 | `employmentType` | `FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `INTERN` or `TEMPORARY` |
 | `publishedDate` | The day it is added to our site |

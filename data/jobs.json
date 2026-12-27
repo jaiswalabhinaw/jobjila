@@ -816,5 +816,51 @@
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
     "slug": "dishman-carbogen-amcis-walk-in-ahmedabad"
+  },
+  {
+    "title": "Service Operation Associate (Freshers)",
+    "company": "Paytm",
+    "location": "Noida",
+    "experience": "Freshers to 2 years",
+    "skills": "MySQL, Linux, SQL, Microsoft Office, networking basics",
+    "description": "IT service operations role at Paytm in Noida. B.Tech, BCA and MCA freshers can apply.\nWhat they ask for: 0 to 2 years of MySQL, a decent knowledge of Linux, good Microsoft Office skills and a basic idea of the telecom industry. Knowledge of SQL and networking is an advantage. They want a self-motivated team player who finishes work on time.\nThe listing does not give the daily duties, shift or pay, so ask about these at the interview.\nHow to apply: use the apply link, which opens Paytm's own job page.",
+    "employmentType": "FULL_TIME",
+    "applyUrl": "https://jobs.lever.co/paytm/21b116ee-3e3b-4abe-a104-31f2a456ca4d",
+    "companyList": "Paytm",
+    "originalPostedDate": "2026-12-04",
+    "publishedDate": "2026-12-27",
+    "category": "IT",
+    "slug": "paytm-service-operation-associate-noida",
+    "shortSource": true
+  },
+  {
+    "title": "Talent Acquisition Intern – Remote (South Indian languages)",
+    "company": "Paytm",
+    "location": "Remote (company office in Bengaluru)",
+    "experience": "Students and recent graduates",
+    "skills": "Recruitment, calling, Malayalam, Tamil, Kannada or Telugu, Excel or Google Sheets",
+    "description": "Full-time remote internship for 3 months in Paytm's hiring team. You help hire field staff across South India.\nThe work: find candidates on job portals, social channels and referrals. Call and screen them in Malayalam, Tamil, Kannada or Telugu, arrange interviews with sales managers, keep the trackers up to date, and stay in touch until the person joins.\nWhat they ask for: studying or recently finished a degree in HR, business administration or a related subject. Conversational English and fluency in at least one of the four languages. Comfort with many calls a day, and ready to join immediately.\nGood to have: earlier recruitment or sales support experience, Excel or Google Sheets, and use of AI tools.\nThe listing does not mention the stipend, so ask before you accept.",
+    "employmentType": "INTERN",
+    "applyUrl": "https://jobs.lever.co/paytm/572e7bf8-6a5b-4393-b550-f66fa409fb02",
+    "companyList": "Paytm",
+    "originalPostedDate": "2026-12-16",
+    "publishedDate": "2026-12-27",
+    "category": "Non-IT",
+    "slug": "paytm-talent-acquisition-intern-remote"
+  },
+  {
+    "title": "Product Management Intern",
+    "company": "Rubrik",
+    "location": "Bengaluru",
+    "experience": "Students and recent graduates",
+    "skills": "Product management, enterprise infrastructure, Linux, networking, AI tools",
+    "description": "Full-time internship for 6 months at Rubrik, a data security company. Bengaluru is preferred.\nThe work: study how customers deploy and run a private version of Rubrik's security platform, find the biggest problems, and turn them into product requirements with engineering and design. You also test ideas with customers, plan self-service support tools, and help prepare the launch with marketing and sales.\nWho can apply: MBA students or recent graduates from a top business school with an engineering degree, final-year Computer Science students from a top engineering institute, or software engineers planning to move into product management.\nWhat they ask for: a working understanding of servers, virtualization, networking and Linux, and structured problem solving.\nThe listing does not mention the stipend, so ask before you accept.",
+    "employmentType": "INTERN",
+    "applyUrl": "https://www.rubrik.com/company/careers/departments/job.8506024?gh_jid=8506024",
+    "companyList": "Rubrik",
+    "originalPostedDate": "2026-12-24",
+    "publishedDate": "2026-12-27",
+    "category": "IT",
+    "slug": "rubrik-product-management-intern-bengaluru"
   }
 ]
