@@ -22,6 +22,13 @@
  * have at least one open job.
  */
 
+/* When adding a job to data/jobs.json:
+   - originalPostedDate: the date on the notice or source page (YYYY-MM-DD). Leave it
+     out if the source shows no date. Never use the day it was added here.
+   - employerClosingDate: the last date in the notice, including the last walk-in day.
+   - description: duties, who can apply, pay, shift, interview and documents, taken from
+     the source only. Aim for 100 words or more.
+   - mainOnRbt: true when the same job is also on rolebasedtraining.in. */
 const fs = require("fs");
 const path = require("path");
 const jobGuide = require("./job-guide");
@@ -164,6 +171,9 @@ function loadJobs(today) {
       // Keep portal listing date separate from the employer's verified original post date.
       originalPostedDate: DATE.test(str(raw.originalPostedDate)) ? str(raw.originalPostedDate) : "",
     };
+    // The same job is on rolebasedtraining.in: people can still open it here, but only
+    // one of the two pages should be in Google.
+    j.mainOnRbt = raw.mainOnRbt === true;
     if (!j.title || !j.company || !j.location || !j.publishedDate) continue;
     if (!j.email && !j.phone && !j.applyUrl) continue; /* a job nobody can apply to is not listed */
     // Employer-provided closing dates take precedence. Preserve an existing
@@ -172,6 +182,8 @@ function loadJobs(today) {
     j.walkIn = raw.walkIn === true || /walk[\s-]?in/i.test(`${j.title} ${j.description}`);
     j.validThrough = DATE.test(str(raw.employerClosingDate)) ? str(raw.employerClosingDate)
       : (j.walkIn && DATE.test(str(raw.validThrough)) ? str(raw.validThrough) : addDays(j.publishedDate, DEFAULT_DAYS));
+    // Only a closing date from the notice itself is told to Google. The 30-day default is ours.
+    j.closingKnown = DATE.test(str(raw.employerClosingDate)) || (j.walkIn && DATE.test(str(raw.validThrough)));
     j.expired = j.validThrough < today;
     /* slug: given, or taken from a rolebasedtraining-style detailUrl, or built from company + title */
     const fromDetail = (str(raw.detailUrl).match(/^jobs\/([a-z0-9-]+)\.html$/) || [])[1];
@@ -409,20 +421,23 @@ function jobLd(j) {
       + (j.skills ? `<p>Skills: ${esc(j.skills)}</p>` : "")
       + (j.experience ? `<p>Experience: ${esc(j.experience)}</p>` : ""),
     datePosted: j.originalPostedDate,
-    validThrough: `${j.validThrough}T23:59:59+05:30`,
     hiringOrganization: { "@type": "Organization", name: j.company },
     identifier: { "@type": "PropertyValue", name: "Jobjila", value: j.slug },
     directApply: false,
     url: site.url + j.url,
   };
   if (["FULL_TIME", "PART_TIME", "CONTRACTOR", "TEMPORARY", "INTERN", "VOLUNTEER", "PER_DIEM", "OTHER"].includes(j.employmentType)) ld.employmentType = j.employmentType;
+  if (j.closingKnown) ld.validThrough = `${j.validThrough}T23:59:59+05:30`;
   if (cities.length) {
     ld.jobLocation = cities.map((c) => ({
       "@type": "Place",
       address: { "@type": "PostalAddress", addressLocality: c.name, addressRegion: c.region || undefined, addressCountry: "IN" },
     }));
   } else if (!remote) {
-    ld.jobLocation = { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: j.location, addressCountry: "IN" } };
+    /* "Vapi, Gujarat" or "Pithampur, Dhar (Madhya Pradesh)": town first, state if written */
+    const [town, ...rest] = j.location.replace(/[()]/g, ",").split(",").map((x) => x.trim()).filter(Boolean);
+    const state = rest.find((x) => /^(Gujarat|Madhya Pradesh|Andhra Pradesh|Telangana|Tamil Nadu|Karnataka|Kerala|Maharashtra|Rajasthan|Uttar Pradesh|Haryana|Punjab|Odisha|West Bengal|Bihar|Goa|Himachal Pradesh|Uttarakhand)$/i.test(x));
+    ld.jobLocation = { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: town, addressRegion: state, addressCountry: "IN" } };
   }
   if (remote) {
     ld.jobLocationType = "TELECOMMUTE";
@@ -480,10 +495,10 @@ function jobPage(j, used, groups) {
   const related = groups.all.filter((x) => x !== j && citiesOf(x).some((c) => citiesOf(j).includes(c))).slice(0, 3);
 
   return head({
-    title, description, canonical: j.url,
+    title, description, canonical: j.url, noindex: j.mainOnRbt,
     /* A closed job keeps its page but loses the JobPosting schema, so Google
        Jobs stops showing it. */
-    extraLd: (j.expired || !j.originalPostedDate) ? [orgLd, breadcrumbLd(t)] : [orgLd, breadcrumbLd(t), jobLd(j)],
+    extraLd: (j.expired || j.mainOnRbt || !j.originalPostedDate) ? [orgLd, breadcrumbLd(t)] : [orgLd, breadcrumbLd(t), jobLd(j)],
     track: "consult",
   }) + `
 <section class="page-hero" data-pillar="talent">
@@ -551,6 +566,11 @@ function buildJobs() {
   const every = loadJobs(today);
   const all = every.filter((j) => !j.expired); /* open jobs: what the lists and sitemap show */
   const updated = newest(all);
+  /* Reminders for whoever adds jobs. They do not stop the build. */
+  const noDate = all.filter((j) => !j.originalPostedDate && !j.mainOnRbt).map((j) => j.slug);
+  const thin = all.filter((j) => !j.mainOnRbt && j.description.split(/\s+/).length < 60).map((j) => j.slug);
+  if (noDate.length) console.log(`NOTE ${noDate.length} open jobs have no originalPostedDate, so they are not in Google Jobs: ${noDate.join(", ")}`);
+  if (thin.length) console.log(`NOTE ${thin.length} open jobs have a description under 60 words: ${thin.join(", ")}`);
 
   const cityPages = CITIES.map((c) => ({ ...c, url: `/jobs/${c.slug}/`, jobs: all.filter((j) => citiesOf(j).includes(c)) }))
     .filter((p) => p.jobs.length);
@@ -592,7 +612,7 @@ function buildJobs() {
   URLS = [
     { url: "/jobs/", priority: "0.8", freq: "daily", lastmod: updated },
     ...[...cityPages, ...rolePages].map((p) => ({ url: p.url, priority: "0.6", freq: "daily", lastmod: newest(p.jobs) })),
-    ...all.map((j) => ({ url: j.url, priority: "0.5", freq: "weekly", lastmod: j.publishedDate })),
+    ...all.filter((j) => !j.mainOnRbt).map((j) => ({ url: j.url, priority: "0.5", freq: "weekly", lastmod: j.publishedDate })),
   ];
   return 1 + cityPages.length + rolePages.length + every.length;
 }

@@ -15,7 +15,8 @@
     "validThrough": "2026-12-27",
     "category": "IT",
     "employmentType": "FULL_TIME",
-    "verification": "Portal added 24 December; not original vacancy date. Availability unconfirmed."
+    "verification": "Portal added 24 December; not original vacancy date. Availability unconfirmed.",
+    "mainOnRbt": true
   },
   {
     "company": "Arsenal Infosolutions",
@@ -33,7 +34,8 @@
     "validThrough": "2026-12-27",
     "category": "IT",
     "employmentType": "FULL_TIME",
-    "verification": "Portal added 24 December; not original vacancy date. Availability unconfirmed."
+    "verification": "Portal added 24 December; not original vacancy date. Availability unconfirmed.",
+    "mainOnRbt": true
   },
   {
     "company": "Arsenal Infosolutions",
@@ -51,7 +53,8 @@
     "validThrough": "2026-12-27",
     "category": "IT",
     "employmentType": "FULL_TIME",
-    "verification": "Portal added 24 December; not original vacancy date. Availability unconfirmed."
+    "verification": "Portal added 24 December; not original vacancy date. Availability unconfirmed.",
+    "mainOnRbt": true
   },
   {
     "company": "Hitachi Systems India",
@@ -69,7 +72,8 @@
     "validThrough": "2026-12-27",
     "category": "IT",
     "employmentType": "FULL_TIME",
-    "verification": "Portal added 24 December; not original vacancy date. Availability unconfirmed."
+    "verification": "Portal added 24 December; not original vacancy date. Availability unconfirmed.",
+    "mainOnRbt": true
   },
   {
     "title": "Customer Support Executive – International Voice (Walk-in)",
@@ -95,7 +99,7 @@
     "experience": "0–3 years; freshers for voice and mail roles",
     "skills": "Customer support, e-commerce and healthcare process, English",
     "salary": "₹2.75–3.5 LPA",
-    "description": "100 openings in voice, semi-voice and chat support for healthcare and e-commerce clients. Voice and mail roles take freshers; the e-commerce chat role needs at least 1 year of chat support. 10+2 or graduate; current students are not eligible.\nWalk-in: until 31 December 2026, 10:00 AM to 2:00 PM.\nVenue: Tech Mahindra Ltd., Plot Nos. 45 to 47, KIADB Industrial Area, Electronic City Phase 2, Bengaluru 560100.\nHR: V Dhana Sekhar. Details are from a public walk-in notice; please confirm with HR before you travel.",
+    "description": "100 openings in voice, semi-voice and chat support for healthcare and e-commerce clients. Voice and mail roles take freshers; the e-commerce chat role needs at least 1 year of chat support. 10+2 or graduate; current students are not eligible.\nE-commerce voice and mail: strong English and Hindi, day shift. E-commerce chat: at least 1 year of chat support, English, day shift.\nHealthcare voice: English plus one of Bengali, Assamese, Hindi, Kannada, Gujarati or Marathi, in rotational shifts.\nAll roles work 5 days a week with 2 rotational days off.\nWalk-in: until 31 December 2026, 10:00 AM to 2:00 PM.\nVenue: Tech Mahindra Ltd., Plot Nos. 45 to 47, KIADB Industrial Area, Electronic City Phase 2, Bengaluru 560100.\nHR: V Dhana Sekhar. Details are from a public walk-in notice; please confirm with HR before you travel.",
     "email": "vdhana.sekhar@techmahindra.com",
     "phone": "6309308702",
     "applyUrl": "https://www.freshersvoice.com/tech-mahindra-walk-in-drive",
@@ -149,16 +153,18 @@
     "experience": "Freshers",
     "skills": "US healthcare AR calling, English communication",
     "salary": "₹2.5–3 LPA",
-    "description": "Accounts receivable (AR) calling for US healthcare. Freshers can apply.\nWalk-in: until 8 January 2027, around 11:00 AM to 2:00 PM (the notice gives slightly different times, so check with HR).\nVenue: A1 Ground Floor, Sutherland Global Services, Sriram Gateway Office Parks, Perungalathur, Chennai 600063.\nHR: Sandhiya (or Manikandan, 9551070726). Details are from a public walk-in notice; please confirm with HR before you travel.",
+    "description": "Accounts receivable (AR) calling for US healthcare. Freshers can apply.\nThe work: call insurance companies to check the status of claims, follow up on unpaid balances and take the next step on each claim.\nWhat they ask for: any graduate degree, very good English with a neutral accent, typing at 30–35 words a minute with 90% accuracy, and readiness for night shifts at the office. Immediate joiners preferred.\nBenefits listed: fixed Saturday and Sunday off, and a two-way cab within 25 km.\nWalk-in: until 8 January 2027, around 11:00 AM to 2:00 PM (the notice gives slightly different times, so check with HR).\nVenue: A1 Ground Floor, Sutherland Global Services, Sriram Gateway Office Parks, Perungalathur, Chennai 600063.\nHR: Sandhiya (or Manikandan, 9551070726). Details are from a public walk-in notice; please confirm with HR before you travel.",
     "email": "sandhiya.haridass@sutherlandglobal.com",
     "phone": "7550106180",
     "applyUrl": "https://www.freshersvoice.com/sutherland-walk-in-drive",
     "publishedDate": "2026-12-14",
-    "validThrough": "2026-12-29",
+    "validThrough": "2027-01-08",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
     "walkIn": true,
-    "slug": "sutherland-ar-calling-chennai"
+    "slug": "sutherland-ar-calling-chennai",
+    "employerClosingDate": "2027-01-08",
+    "originalPostedDate": "2026-12-14"
   },
   {
     "title": "Customer Support Executive – Banking Voice (Walk-in)",
@@ -167,16 +173,18 @@
     "experience": "Freshers can apply",
     "skills": "Banking voice process, customer service, languages a plus",
     "salary": "₹2.25–3.3 LPA, depending on languages",
-    "description": "Banking voice customer support. Freshers can apply; pay depends on the languages you speak.\nWalk-in: until 31 January 2027, 11:00 AM to 4:00 PM.\nVenue: Tiruvallur High Road, Pattabiram, Avadi, Tamil Nadu 600072.\nHR: Jagadeesan. Details are from a public walk-in notice; please confirm with HR before you travel.",
+    "description": "Banking voice customer support. Freshers can apply; pay depends on the languages you speak.\nWhat they ask for: any graduate, 0–1 year of experience, and good English plus one of Hindi, Telugu, Kannada, Odia, Bengali, Marathi or Konkani. Immediate joiners preferred.\nHours: 6 days a week with 1 rotational day off, 8 hours of work and a 1-hour break. Shifts rotate; the notice says no night shift for women.\nWalk-in: until 31 January 2027, 11:00 AM to 4:00 PM.\nVenue: Tiruvallur High Road, Pattabiram, Avadi, Tamil Nadu 600072.\nHR: Jagadeesan. Details are from a public walk-in notice; please confirm with HR before you travel.",
     "email": "",
     "phone": "9842425551",
     "applyUrl": "https://www.freshersvoice.com/teleperformance-walk-in-drive",
     "publishedDate": "2026-12-17",
-    "validThrough": "2027-01-01",
+    "validThrough": "2027-01-31",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
     "walkIn": true,
-    "slug": "teleperformance-banking-voice-chennai"
+    "slug": "teleperformance-banking-voice-chennai",
+    "employerClosingDate": "2027-01-31",
+    "originalPostedDate": "2026-12-17"
   },
   {
     "title": "Customer Service Executive – Real Estate (Walk-in)",
@@ -185,7 +193,7 @@
     "experience": "Freshers welcome",
     "skills": "Customer service, real estate process, communication",
     "salary": "₹22,000–32,000 CTC per month",
-    "description": "Customer service for a real estate process. Freshers welcome.\nWalk-in: until 31 December 2026, 10:30 AM to 4:30 PM.\nVenue: Teleperformance DIBS, ASPEE House, Ground Floor, opposite Indian Overseas Bank, Marve Road, near SNDT College and Liberty Garden, Malad (West), Mumbai.\nHR: Md Mushtaque Ahmed. Details are from a public walk-in notice; please confirm with HR before you travel.",
+    "description": "Customer service for a real estate process. Freshers welcome.\nThe work: answer calls and emails from customers and prospects of a real estate brand, solve queries correctly and meet quality targets.\nWhat they ask for: 12th pass, undergraduate or graduate, 0–3 years, good communication, and Malayalam, Tamil or Telugu. Six months of calling experience can get higher pay.\nOpenings: 10. Hours: rotational shifts between 8:00 AM and 8:00 PM, with one rotational day off a week.\nWalk-in: until 31 December 2026, 10:30 AM to 4:30 PM.\nVenue: Teleperformance DIBS, ASPEE House, Ground Floor, opposite Indian Overseas Bank, Marve Road, near SNDT College and Liberty Garden, Malad (West), Mumbai.\nHR: Md Mushtaque Ahmed. Details are from a public walk-in notice; please confirm with HR before you travel.",
     "email": "",
     "phone": "9874865322",
     "applyUrl": "https://www.freshersvoice.com/teleperformance-walk-in-drive",
@@ -308,7 +316,7 @@
     "location": "Parawada, Visakhapatnam",
     "experience": "Trainee Chemist: up to 5 years; Chemist and Shift In-Charge: API manufacturing experience",
     "skills": "API manufacturing, chemical production, shift operations",
-    "description": "Walk-in for production roles: Trainee Chemist (40), Chemist (10) and Shift In-Charge (10).\nWalk-in: until 31 December 2026, 9:30 AM to 3:00 PM.\nVenue: Metrochem API Private Limited, Unit-IV, Plot Nos. 34B, 40B and 60B, J.N. Pharma City, Parawada, Visakhapatnam.\nHR: Prasad S. Details are from a public walk-in notice; please confirm with HR before you travel.",
+    "description": "Walk-in for production roles: Trainee Chemist (40), Chemist (10) and Shift In-Charge (10).\nQualification: Trainee Chemist needs B.Sc or M.Sc Chemistry, or a general degree. Chemist needs B.Sc or M.Sc Chemistry and API manufacturing experience. Shift In-Charge needs experience in leading API manufacturing.\nThe work is in rotational shifts. The notice does not say clearly whether complete freshers are taken as trainees, so ask HR first.\nWalk-in: until 31 December 2026, 9:30 AM to 3:00 PM.\nVenue: Metrochem API Private Limited, Unit-IV, Plot Nos. 34B, 40B and 60B, J.N. Pharma City, Parawada, Visakhapatnam.\nHR: Prasad S. Details are from a public walk-in notice; please confirm with HR before you travel.",
     "email": "talenthire-unit4@metroapi.com",
     "phone": "8187898964",
     "applyUrl": "https://beincareer.com/walk-in-drives-vizag-21-to-31-december-2026/",
@@ -317,7 +325,8 @@
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
     "walkIn": true,
-    "slug": "metrochem-api-unit4-production-vizag"
+    "slug": "metrochem-api-unit4-production-vizag",
+    "originalPostedDate": "2026-12-16"
   },
   {
     "title": "Trainee Technical Support Engineer and Trainee Desktop Support Engineer",
@@ -341,7 +350,7 @@
     "location": "Patancheru, Hyderabad",
     "experience": "Fresher (2025 or 2026 pass-outs, 0–1 year)",
     "skills": "Diploma or B.Tech/B.E. in relevant engineering, molding, tooling",
-    "description": "12-month paid training as a Graduate Engineering Trainee in molding and tooling, for 2025 or 2026 diploma or B.Tech/B.E. pass-outs. Company address: M5, Medical Devices Park, Sultanpur, Hyderabad; this role is at Patancheru. Email your CV with the position title in the subject. Details are from a public listing read on 21 December 2026.",
+    "description": "12-month paid training as a Graduate Engineering Trainee in molding and tooling, for 2025 or 2026 diploma or B.Tech/B.E. pass-outs. Company address: M5, Medical Devices Park, Sultanpur, Hyderabad; this role is at Patancheru. Email your CV with the position title in the subject. Details are from a public listing read on 21 December 2026.\nQualification: Diploma or B.Tech/B.E. in Plastics, Polymer, Mechanical, Production, Industrial or Manufacturing Engineering. A stipend is paid; the amount is not published.",
     "email": "jobs@arnimedica.com",
     "phone": "",
     "applyUrl": "https://beincareer.com/private-jobs-hr-email-ids-hyderabad-bengaluru-vizag-december-2026/",
@@ -357,7 +366,7 @@
     "location": "Madhapur, Hyderabad",
     "experience": "At least 1 year (experienced candidates only)",
     "skills": "Laboratory, quality control, operations",
-    "description": "Walk-in for 21 openings across 10 laboratory, quality and operations roles. Experienced candidates only (minimum 1 year).\nWalk-in: Sunday 3 January 2027, from 9:00 AM.\nVenue: Swan Biotec Pvt Ltd, Madhapur, Hyderabad 500081.\nDetails are from a public walk-in notice; please confirm with HR before you travel.",
+    "description": "Walk-in for 21 openings across 10 laboratory, quality and operations roles. Experienced candidates only (minimum 1 year).\nOpenings by role: Head of Operations (15+ years, 1), QC Manager with R&D (10+ years, 2), LC-MS/MS and GC-MS analyst (2–5 years, 2), ICP-MS/MS and IC analyst (2–5 years, 2), HPLC/UPLC and dissolution analyst (2–5 years, 2).\nAlso: chemical testing (3–7 years, 3), QMS/GLP (3–7 years, 2), sample booking (1–5 years, 2), project management (2+ years, 2) and sample collection (1–5 years, 3).\nWalk-in: Sunday 3 January 2027, from 9:00 AM.\nVenue: Swan Biotec Pvt Ltd, Madhapur, Hyderabad 500081.\nDetails are from a public walk-in notice; please confirm with HR before you travel.",
     "email": "yesurathnam.nosina@startechlabs.com",
     "phone": "",
     "applyUrl": "https://beincareer.com/walk-in-drives-hyderabad-1-to-10-january-2027/",
@@ -374,7 +383,7 @@
     "location": "Visakhapatnam",
     "experience": "Freshers welcome for kitchen helper; experienced for chefs and supervisors",
     "skills": "Kitchen help, food service, cooking, event support, housekeeping",
-    "description": "Full-time, part-time and event-based openings: chefs and cooks (South Indian, North Indian, Andhra, tandoor), kitchen helpers (freshers welcome), stewards and service staff, event coordinators, supervisors and housekeeping staff. Work in Visakhapatnam and Bhubaneswar; corporate office in Madhurawada, Visakhapatnam 530048. WhatsApp: +91 97784 83593. Details are from a public listing read on 21 December 2026.",
+    "description": "Full-time, part-time and event-based openings: chefs and cooks (South Indian, North Indian, Andhra, tandoor), kitchen helpers (freshers welcome), stewards and service staff, event coordinators, supervisors and housekeeping staff. Work in Visakhapatnam and Bhubaneswar; corporate office in Madhurawada, Visakhapatnam 530048. WhatsApp: +91 97784 83593. Details are from a public listing read on 21 December 2026.\nThe work by role: kitchen helpers do prep, cleaning and kitchen support. Stewards serve at buffets, banana-leaf meals and live counters. Event coordinators plan and run weddings, corporate events and festivals.\nSay in your message which role you want and whether you can work in Visakhapatnam or Bhubaneswar.",
     "email": "hr@sravanhospitality.com",
     "phone": "+91 97784 83593",
     "applyUrl": "https://beincareer.com/private-jobs-hr-email-ids-hyderabad-bengaluru-vizag-december-2026/",
@@ -390,7 +399,7 @@
     "location": "Nallagandla, Hyderabad",
     "experience": "Freshers only",
     "skills": "Picking, packing, store support",
-    "description": "Walk-in for picker and packer roles at DMart Nallagandla (the listing also mentions cashier and associate roles). Freshers only.\nWalk-in: until 2 January 2027, 10:00 AM to 4:00 PM.\nVenue: DMart, Nallagandla, Kanchi Gachibowli Road, HUDA Layout, Gopanpalle, Nallagandla, Hyderabad.\nNever pay anyone for this job. Details are from a public walk-in notice; please confirm with HR before you travel.",
+    "description": "Walk-in for picker and packer roles at DMart Nallagandla (the listing also mentions cashier and associate roles). Freshers only.\nWho can apply: 10th pass or below, basic English, age 18 to 25.\nPay: ₹15,000 to ₹17,000 a month fixed, plus incentives averaging about ₹2,000. PF and ESI are listed. Shifts rotate, with a separate night-shift allowance.\nBring: resume, passport photo and photocopies of Aadhaar, PAN, bank details and SSC memo. The listing is by Paradigmit and the work is at the store, so ask which company will be on your offer letter.\nWalk-in: until 2 January 2027, 10:00 AM to 4:00 PM.\nVenue: DMart, Nallagandla, Kanchi Gachibowli Road, HUDA Layout, Gopanpalle, Nallagandla, Hyderabad.\nNever pay anyone for this job. Details are from a public walk-in notice; please confirm with HR before you travel.",
     "email": "",
     "phone": "7207382734",
     "applyUrl": "https://beincareer.com/walk-in-drives-hyderabad-1-to-10-january-2027/",
@@ -399,7 +408,9 @@
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
     "walkIn": true,
-    "slug": "paradigmit-dmart-picker-packer-hyderabad"
+    "slug": "paradigmit-dmart-picker-packer-hyderabad",
+    "salary": "₹15,000–17,000 per month, plus incentives",
+    "originalPostedDate": "2026-12-21"
   },
   {
     "title": "Pharmacist – Retail Store (Walk-in)",
@@ -429,11 +440,12 @@
     "phone": "7397706553",
     "applyUrl": "https://careerstn.com/cameo-data-entry-recruitment-2027/",
     "publishedDate": "2026-12-23",
-    "validThrough": "2027-01-06",
+    "validThrough": "2027-01-25",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
     "walkIn": true,
-    "slug": "cameo-data-entry-back-office-chennai"
+    "slug": "cameo-data-entry-back-office-chennai",
+    "employerClosingDate": "2027-01-25"
   },
   {
     "title": "Creative Content Associate",
@@ -457,7 +469,7 @@
     "location": "Bengaluru",
     "experience": "Fresher (0–1 year)",
     "skills": "Marketing basics, communication",
-    "description": "3-month in-office marketing internship with a stipend of ₹10,000 to ₹15,000 a month and a chance of full-time conversion. Put the role name in your email subject. Details are from a public listing read on 21 December 2026.",
+    "description": "3-month in-office marketing internship with a stipend of ₹10,000 to ₹15,000 a month and a chance of full-time conversion. Put the role name in your email subject. Details are from a public listing read on 21 December 2026.\nWhat they ask for: strong written and spoken English and research skills. A full-time job after the internship depends on performance.",
     "email": "hr@assetze.com",
     "phone": "",
     "applyUrl": "https://beincareer.com/private-jobs-hr-email-ids-hyderabad-bengaluru-vizag-december-2026/",
@@ -506,7 +518,7 @@
     "location": "Hyderabad",
     "experience": "Freshers to 3 years (10+2 or any graduate)",
     "skills": "English communication, regional languages (Telugu, Hindi, Odia, Tamil, Kannada), voice process",
-    "description": "Walk-in for Domestic Voice Process Executive. 10+2 or any graduate, 0–3 years. English is mandatory; regional languages preferred; medical terminology is a plus.\nWalk-in: 24 to 31 December 2026, 8:30 AM to 2:00 PM.\nVenue: 5th floor, Pranava One, Tech Mahindra, beside Irrum Manzil Metro Station, Hyderabad.\nHR: Deekshitha. Details are from a public walk-in notice; please confirm with HR before you travel.",
+    "description": "Walk-in for Domestic Voice Process Executive. 10+2 or any graduate, 0–3 years. English is mandatory; regional languages preferred; medical terminology is a plus.\nThe work: take and make calls, book appointments for patients and explain healthcare packages.\nHours: 5 days a week with 2 split days off. Rotational shifts for men, rotational day shifts for women. No cab is provided.\nInterview: 4 rounds, HR screening, operations, client and a Versant English test.\nWalk-in: 24 to 31 December 2026, 8:30 AM to 2:00 PM.\nVenue: 5th floor, Pranava One, Tech Mahindra, beside Irrum Manzil Metro Station, Hyderabad.\nHR: Deekshitha. Details are from a public walk-in notice; please confirm with HR before you travel.",
     "email": "",
     "phone": "8919060524",
     "applyUrl": "https://www.jobscoupe.com/tech-mahindra-walk-in-drive-2026-domestic-voice-process-24-31-dec/",
@@ -515,7 +527,8 @@
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
     "walkIn": true,
-    "slug": "tech-mahindra-domestic-voice-hyderabad"
+    "slug": "tech-mahindra-domestic-voice-hyderabad",
+    "originalPostedDate": "2026-12-23"
   },
   {
     "title": "Software Engineer (Full Stack)",
@@ -589,7 +602,7 @@
     "location": "Sachana, Viramgam, Ahmedabad",
     "experience": "0–5 years in a sterile, injectable or regulated plant",
     "skills": "QC chemical, QC microbiology, analytical development, IPQA, QMS, validation",
-    "description": "Walk-in for QC Chemical, QC Microbiology, ADL (R&D), QA/IPQA, QMS, Validation and Lab QA roles at a sterile injectable plant. B.Sc or M.Sc (Chemistry, Microbiology, Analytical) or B.Pharm/M.Pharm. The notice says male candidates only.\nWalk-in: Wednesday 30 December 2026, 8:30 AM to 1:00 PM.\nVenue: Aculife Healthcare Pvt. Ltd., near Railway Crossing, Sanand–Viramgam Highway, Village Sachana, Taluka Viramgam, District Ahmedabad, Gujarat 382150.\nYou can also email your CV to HR. Details are from a public walk-in notice; please confirm with HR before you travel.",
+    "description": "Walk-in for QC Chemical, QC Microbiology, ADL (R&D), QA/IPQA, QMS, Validation and Lab QA roles at a sterile injectable plant. B.Sc or M.Sc (Chemistry, Microbiology, Analytical) or B.Pharm/M.Pharm. The notice says male candidates only.\nQC Chemical: testing of raw materials, in-process and finished products with HPLC, GC and UV. QC Microbiology: environmental monitoring, sterility, bioburden and endotoxin testing.\nADL: method development, method validation and stability studies. QA and IPQA: batch monitoring, GMP compliance, deviations, change control and CAPA. Validation: process, cleaning, equipment and computer systems.\nWalk-in: Wednesday 30 December 2026, 8:30 AM to 1:00 PM.\nVenue: Aculife Healthcare Pvt. Ltd., near Railway Crossing, Sanand–Viramgam Highway, Village Sachana, Taluka Viramgam, District Ahmedabad, Gujarat 382150.\nYou can also email your CV to HR. Details are from a public walk-in notice; please confirm with HR before you travel.",
     "email": "recruitment@aculife.co.in",
     "phone": "",
     "applyUrl": "https://pharmawisdom.co.in/aculife-healthcare-walk-in-interview-30-december-2026-qc-microbiology-adl-qa-ahmedabad/",
@@ -597,7 +610,8 @@
     "validThrough": "2026-12-30",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
-    "slug": "aculife-healthcare-qc-qa-walk-in-ahmedabad"
+    "slug": "aculife-healthcare-qc-qa-walk-in-ahmedabad",
+    "originalPostedDate": "2026-12-25"
   },
   {
     "title": "ITI Operator – Production and Packing",
@@ -613,7 +627,8 @@
     "validThrough": "2027-01-08",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
-    "slug": "encube-ethicals-iti-operator-pithampur"
+    "slug": "encube-ethicals-iti-operator-pithampur",
+    "originalPostedDate": "2026-12-24"
   },
   {
     "title": "Apprentice – Packing, Production and Warehouse",
@@ -645,7 +660,8 @@
     "validThrough": "2027-01-08",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
-    "slug": "awinsa-pharmacovigilance-medical-information-delhi-ncr"
+    "slug": "awinsa-pharmacovigilance-medical-information-delhi-ncr",
+    "originalPostedDate": "2026-12-24"
   },
   {
     "title": "Associate Clinical Data Coder / Clinical Data Coder",
@@ -661,7 +677,8 @@
     "validThrough": "2027-01-08",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
-    "slug": "iqvia-clinical-data-coder-kolkata-thane-bengaluru"
+    "slug": "iqvia-clinical-data-coder-kolkata-thane-bengaluru",
+    "originalPostedDate": "2026-12-24"
   },
   {
     "title": "Operations Specialist 1 – Pharmacovigilance",
@@ -677,7 +694,8 @@
     "validThrough": "2027-01-08",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
-    "slug": "iqvia-operations-specialist-pharmacovigilance-kolkata-kochi"
+    "slug": "iqvia-operations-specialist-pharmacovigilance-kolkata-kochi",
+    "originalPostedDate": "2026-12-24"
   },
   {
     "title": "API Production Trainee (Freshers)",
@@ -693,7 +711,8 @@
     "validThrough": "2027-01-09",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
-    "slug": "macleods-api-production-freshers-vapi"
+    "slug": "macleods-api-production-freshers-vapi",
+    "originalPostedDate": "2026-12-25"
   },
   {
     "title": "Production Chemist – Freshers and Experienced (Walk-in)",
@@ -709,7 +728,8 @@
     "validThrough": "2026-12-30",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
-    "slug": "vasudha-pharma-production-walk-in-visakhapatnam"
+    "slug": "vasudha-pharma-production-walk-in-visakhapatnam",
+    "originalPostedDate": "2026-12-25"
   },
   {
     "title": "Production, QC, QA, EHS, Microbiology and Engineering (Walk-in)",
