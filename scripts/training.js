@@ -39,9 +39,9 @@ function hub() {
   const t = [{ name: "Home", url: "/" }, { name: "Training", url: "/training/" }];
   const faqs = [
     { q: "How much do the courses cost?", a: `It depends on the course and cohort size, so message us on WhatsApp with the course name and we will quote you the fee directly. The first class is free, ${inr(site.pricing.bookingAmount)} holds your seat and is refundable, and the balance is due only before your third session.` },
-    { q: "Are classes live or pre-recorded?", a: "Live online in the evening, taught by a practising consultant, with every session recorded so you can revisit it or catch up." },
+    { q: "Are classes live or pre-recorded?", a: "Live online on weekends, taught by a practising consultant, with every session recorded so you can revisit it or catch up." },
     { q: "Are certification exam fees included?", a: "No. Where a course prepares you for an external certification — AWS, Microsoft, Oracle, PeopleCert — you book and pay that exam directly with them. We cover the syllabus and run practice tests, but we never hold your exam money." },
-    { q: "Can I take a course while working full time?", a: "Most learners do. Courses run four to eight hours a week, sessions are in the evening, and everything is recorded. Tell us your schedule and we will suggest a batch." },
+    { q: "Can I take a course while working full time?", a: "Most learners do. The live class is 2 hours on the weekend. With your own practice, plan four to eight hours a week in all. Everything is recorded. Tell us your schedule and we will suggest a batch." },
     { q: "Do you run training for company teams?", a: "Yes. Closed batches on any subject here, scheduled around your working hours and quoted per batch rather than per seat. Message us with the team size and subject." },
     { q: "Do you guarantee a job afterwards?", a: "No. We provide the training, an assessed capstone project, resume review and interview practice. We will not promise employment for a fee, and we would treat any institute that does with suspicion." },
   ];
@@ -206,7 +206,7 @@ function coursePage(c) {
 
         <section class="stack" style="margin-top:2.5rem" id="syllabus">
           <h2>Syllabus</h2>
-          <p class="muted small">${c.modules.length} modules across ${esc(c.duration)}, at about ${esc(c.effort)}.</p>
+          <p class="muted small">${c.modules.length} modules across ${esc(c.duration)}. Live class: 2 hours on the weekend. Plan about ${esc(c.effort)} in all, with practice.</p>
           <div class="modules">
             ${c.modules.map((m) => `<article class="module">
               <h3>${esc(m.title)}</h3>
@@ -244,7 +244,8 @@ function coursePage(c) {
           <ul class="facts">
             <li><span class="k">Fee</span><a href="${priceAskHref}" target="_blank" rel="noopener">Ask on WhatsApp</a></li>
             <li><span class="k">Duration</span><b>${esc(c.duration)}</b></li>
-            <li><span class="k">Commitment</span><b>${esc(c.effort)}</b></li>
+            <li><span class="k">Live class</span><b>2 hours, weekend</b></li>
+            <li><span class="k">Total with practice</span><b>${esc(c.effort)}</b></li>
             <li><span class="k">Level</span><b>${esc(c.level)}</b></li>
             <li><span class="k">Format</span><b>Live online, recorded</b></li>
             <li><span class="k">First class</span><b>Free</b></li>
@@ -310,7 +311,7 @@ function cityPage(c, city) {
   const faqs = [
     ...picked,
     { q: `What are the ${c.name} course fees in ${city.name}?`, a: `The fee is the same wherever in India you join from, with no ${city.name} surcharge — message us on WhatsApp with the course name and we quote it directly. The first class is free and ${inr(site.pricing.bookingAmount)} of the booking is refundable.` },
-    { q: `Is this ${c.name} training online or classroom-based in ${city.name}?`, a: `Fully live online, so there is no ${city.name} classroom to travel to. Sessions run in the evening and every one is recorded, which is what makes it workable alongside a job.` },
+    { q: `Is this ${c.name} training online or classroom-based in ${city.name}?`, a: `Fully live online, so there is no ${city.name} classroom to travel to. The live class is 2 hours on the weekend and every one is recorded, which is what makes it workable alongside a job.` },
   ];
 
   const waHref = wa(`Hi Jobjila, I am in ${city.name} and want the free first class for ${c.name} (${c.duration}).`);
@@ -380,6 +381,7 @@ function cityPage(c, city) {
             <li><span class="k">Duration</span><b>${esc(c.duration)}</b></li>
             <li><span class="k">Level</span><b>${esc(c.level)}</b></li>
             <li><span class="k">Format</span><b>Live online</b></li>
+            <li><span class="k">Live class</span><b>2 hours, weekend</b></li>
             <li><span class="k">Serving</span><b>${esc(city.name)}</b></li>
           </ul>
           <a class="btn btn-wa btn-block" href="${waHref}" target="_blank" rel="noopener">${WA_ICON}<span>Book free first class</span></a>

@@ -546,7 +546,7 @@ function about() {
     { q: "Is your recruitment separate from your training?", a: "Completely. A course fee buys teaching and nothing else — not a job, not an interview, not a place on any shortlist. Employers pay us to recruit; candidates never pay us anything. If we do put a former student forward for a role, we tell the employer we trained them." },
     { q: "Is the first class really free?", a: "Yes. Any course, first live session, no payment and no card details. You message us on WhatsApp and we send the joining link. We are new and have no reviews yet, so asking you to pay on trust would be unreasonable." },
     { q: "How much do the courses cost?", a: `It depends on the course and its length — message us on WhatsApp with the course name and we quote the fee directly. You pay the balance only before your third session, and it stays refundable for ${site.pricing.refundDays} days after that.` },
-    { q: "Are the classes live or recorded?", a: "Live online, in the evening, taught by a practising consultant — with every session recorded so you can revisit it or catch up if you miss one." },
+    { q: "Are the classes live or recorded?", a: "Live online, on weekends, taught by a practising consultant — with every session recorded so you can revisit it or catch up if you miss one." },
     { q: "Do you guarantee a job after training?", a: "No, and we will not pretend otherwise. We provide the training, an assessed project, resume review and interview practice. Anyone promising a guaranteed job in exchange for a fee is doing something else." },
     { q: "Can companies book training for a team?", a: "Yes. Closed batches are run for company teams on any of our subjects, scheduled around your working hours and quoted per batch rather than per seat. Message us with the team size and subject." },
   ];
@@ -703,7 +703,7 @@ function contact() {
 function locations() {
   const t = trail("Locations", "/locations/");
   const faqs = [
-    { q: "Do you have classrooms in these cities?", a: "No. Every cohort runs live online, which is deliberate — the same trainer and curriculum wherever you live, no commute, and evening sessions that work alongside a job. These pages exist because the local job market differs by city, not because the course does." },
+    { q: "Do you have classrooms in these cities?", a: "No. Every cohort runs live online, which is deliberate — the same trainer and curriculum wherever you live, no commute, and weekend classes that work alongside a job. These pages exist because the local job market differs by city, not because the course does." },
     { q: "Are fees different by city?", a: "No. Fees are identical everywhere in India. There is no metro surcharge and no tier-2 discount. What varies is the local hiring market, which is what each city page covers." },
     { q: "My city is not listed. Can I still join?", a: "Yes. Cohorts are online and open to anyone in India. These pages cover the areas most of our learners come from and where we can visit on site for consulting work — nothing stops you joining from anywhere else." },
   ];
