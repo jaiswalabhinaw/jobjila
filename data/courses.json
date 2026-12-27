@@ -96,8 +96,8 @@
       "track": "cloud",
       "status": "open",
       "featured": true,
-      "seoTitle": "Azure Training Course — Fees & AZ-104 Syllabus",
-      "metaDescription": "Live online Microsoft Azure training covering identity, networking, compute, storage and monitoring. 10 weeks, first class free. AZ-900 and AZ-104.",
+      "seoTitle": "Azure Certification Cost & AZ-104 Course",
+      "metaDescription": "Azure certification cost in India for AZ-900 and AZ-104, what the price depends on, and a live online Azure course. First class free.",
       "tagline": "The cloud most Indian enterprises already run — and the one their IT teams hire for.",
       "duration": "10 weeks",
       "effort": "6–8 hrs/week",
@@ -157,6 +157,10 @@
       ],
       "faqs": [
         {
+          "q": "How much does Azure certification cost in India?",
+          "a": "AZ-900 is commonly quoted at about ₹3,700 and AZ-104 at about ₹4,900 in India, before any tax (checked December 2026). You pay Microsoft directly, and the final price appears when you select India while booking."
+        },
+        {
           "q": "Do I need Windows Server experience before this Azure course?",
           "a": "It helps but it is not required. The identity module covers Active Directory concepts from the beginning, since hybrid identity is where most Azure work actually happens."
         },
@@ -172,7 +176,29 @@
           "q": "Can I use a free Azure account for the labs?",
           "a": "Yes. Azure's free account plus its always-free services cover most of the course. We set up budget alerts in week one so nothing runs up a bill without you knowing."
         }
-      ]
+      ],
+      "h1": "Microsoft Azure Training",
+      "examCost": {
+        "heading": "Azure certification cost in India",
+        "answer": "You pay Microsoft separately for each exam. AZ-900 is commonly quoted at about ₹3,700 and AZ-104 at about ₹4,900 in India, before any tax. Microsoft shows the final price when you choose India as your exam location.",
+        "points": [
+          "AZ-900 (Azure Fundamentals): the low-cost starting exam, about ₹3,700",
+          "AZ-104 (Azure Administrator): the exam employers ask for, about ₹4,900",
+          "If you do not pass, a retake is a new booking, so budget for one attempt and prepare well",
+          "Our course fee is separate and does not include the exam fee"
+        ],
+        "checked": "December 2026",
+        "links": [
+          {
+            "text": "AZ-900 on Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/"
+          },
+          {
+            "text": "AZ-104 on Microsoft Learn",
+            "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/"
+          }
+        ]
+      }
     },
     {
       "slug": "oci-oracle-cloud",
@@ -266,8 +292,8 @@
       "track": "itsm",
       "status": "open",
       "featured": true,
-      "seoTitle": "ITIL 4 Foundation Course — Fees & Syllabus",
-      "metaDescription": "Live online ITIL 4 Foundation training: the service value system, practices and exam technique. 4 weeks, first class free. PeopleCert exam prep.",
+      "seoTitle": "ITIL 4 Certification Cost & Foundation Course",
+      "metaDescription": "ITIL 4 Foundation certification cost in India, what is included, how to avoid overpaying, and a live online course. First class free.",
       "tagline": "The vocabulary every IT service organisation runs on — and the fastest credential to hold.",
       "duration": "4 weeks",
       "effort": "4 hrs/week",
@@ -316,6 +342,10 @@
       ],
       "faqs": [
         {
+          "q": "How much does ITIL 4 Foundation certification cost in India?",
+          "a": "Training providers commonly quote about ₹30,000 to ₹35,000 for the official exam voucher (checked December 2026). Quotes vary, so ask whether tax, the e-book and a retake are included. The exam is run by PeopleCert and is separate from our course fee."
+        },
+        {
           "q": "Do I need an IT background for ITIL 4 Foundation?",
           "a": "No, and that is unusual for an IT certification. ITIL Foundation is about how service work is organised, not about technology. People from operations, support and even non-IT backgrounds complete it successfully and use it to move into IT service roles."
         },
@@ -331,7 +361,25 @@
           "q": "Is ITIL still relevant?",
           "a": "Yes, and particularly in India, where a very large share of IT employment is in service delivery and managed services. ITIL 4 explicitly incorporates agile and DevOps ways of working, so it is no longer the rigid process framework its older reputation suggests."
         }
-      ]
+      ],
+      "h1": "ITIL 4 Foundation Training",
+      "examCost": {
+        "heading": "ITIL 4 Foundation certification cost in India",
+        "answer": "Training providers commonly quote about ₹30,000 to ₹35,000 for the official ITIL 4 Foundation exam voucher in India. PeopleCert runs the exam, and quotes vary a lot, so compare what is included before you pay.",
+        "points": [
+          "Ask whether the quote is for the exam voucher only, or for training and voucher together",
+          "Ask whether tax, the official e-book and a retake are included",
+          "Be careful with a price far below others: confirm that the voucher is an official PeopleCert one",
+          "Our course fee is separate and does not include the exam voucher"
+        ],
+        "checked": "December 2026",
+        "links": [
+          {
+            "text": "PeopleCert",
+            "url": "https://www.peoplecert.org/"
+          }
+        ]
+      }
     },
     {
       "slug": "itsm-service-management",

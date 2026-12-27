@@ -143,6 +143,22 @@ ${byTrack.map((g) => `<section class="${g.tr.id === "cloud" ? "sunk" : ""}">
 ` + footer();
 }
 
+/* What the certification itself costs. People search for this far more than for
+   the course. Amounts come from data/courses.json with the date they were
+   checked, and the reader is always sent to the exam body for the live price. */
+function examCost(c) {
+  if (!c.examCost) return "";
+  const x = c.examCost;
+  return `<section class="stack" style="margin-top:2.5rem" id="exam-cost">
+          <h2>${esc(x.heading)}</h2>
+          <p>${esc(x.answer)}</p>
+          <ul class="checks">
+            ${x.points.map((p) => `<li>${esc(p)}</li>`).join("\n            ")}
+          </ul>
+          <p class="small muted">Checked ${esc(x.checked)}. Exam prices change and tax may be added. See the current price: ${x.links.map((l) => `<a href="${l.url}" target="_blank" rel="noopener">${esc(l.text)}</a>`).join(", ")}.</p>
+        </section>`;
+}
+
 /* ------------------------- course page ------------------------- */
 
 function coursePage(c) {
@@ -169,7 +185,7 @@ function coursePage(c) {
   <div class="wrap">
     ${crumb(t)}
     <span class="eyebrow">${esc(trackOf(c.track).name)}</span>
-    <h1>${esc(c.name)}</h1>
+    <h1>${esc(c.h1 || c.name)}</h1>
     <p>${esc(c.tagline)}</p>
     <div class="btns">
       <a class="btn btn-wa btn-lg" href="${waHref}" target="_blank" rel="noopener">${WA_ICON}<span>Book the free first class</span></a>
@@ -185,6 +201,8 @@ function coursePage(c) {
         <p class="lede">${esc(c.intro)}</p>
 
         ${VIDEOS[c.slug] ? `<section class="stack" style="margin-top:2.5rem" id="videos"><h2>Short videos on this</h2>${VIDEOS[c.slug]}</section>` : ""}
+
+        ${examCost(c)}
 
         <section class="stack" style="margin-top:2.5rem" id="syllabus">
           <h2>Syllabus</h2>
@@ -299,7 +317,6 @@ function cityPage(c, city) {
   const priceAskHref = waPriceAsk(c.name);
 
   return head({
-    noindex: true,
     title: fit(`${c.short} Training in ${city.name} — Fees & Syllabus`, `${c.short} Training in ${city.name}`),
     description: `${c.short} training for ${city.name}. ${c.duration}, live online, first class free. Syllabus and the ${city.name} hiring picture.`,
     canonical: url,
@@ -336,6 +353,7 @@ function cityPage(c, city) {
           <p class="muted">${esc(city.demandLead)} Local technology employment concentrates around these areas:</p>
           <div class="chips">${city.hubs.map((h) => `<span class="chip">${esc(h)}</span>`).join("")}</div>
           <p class="small muted">Cohorts are online, so anywhere in ${esc(city.name)} joins the same batch.</p>
+          <p><a href="/jobs/">See current job openings with the HR contact</a>${c.examCost ? ` or check the <a href="/training/${c.slug}/#exam-cost">${esc(c.short)} certification cost in India</a>` : ""}.</p>
         </section>
 
         <section class="stack" style="margin-top:2.5rem">
@@ -403,4 +421,5 @@ module.exports = function buildTraining() {
 module.exports.urls = () => [
   { url: "/training/", priority: "0.9", freq: "weekly" },
   ...openCourses.map((c) => ({ url: `/training/${c.slug}/`, priority: "0.9", freq: "monthly" })),
+  ...openCourses.flatMap((c) => cities.map((city) => ({ url: `/training/${c.slug}/${city.slug}/`, priority: "0.8", freq: "monthly" }))),
 ];

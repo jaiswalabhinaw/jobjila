@@ -28,7 +28,7 @@ const jobGuide = require("./job-guide");
 const jobShort = require("./job-short");
 const {
   ROOT, site, esc, write, fmtDate, head, footer, crumb, faqBlock,
-  orgLd, breadcrumbLd, faqLd, TITLE_MAX,
+  orgLd, breadcrumbLd, faqLd, TITLE_MAX, openCourses, cities: trainingCities,
 } = require("./lib");
 
 const DATA = path.join(ROOT, "data", "jobs.json");
@@ -350,6 +350,15 @@ function summary(list) {
   return `${list.length} ${list.length === 1 ? "opening" : "openings"} right now${bits.length ? ` (${bits.join(", ")})` : ""}, from employers including ${companies.map(esc).join(", ")}.`;
 }
 
+/* Live online courses for the same city, on city job lists only. */
+function cityCourses(url) {
+  const city = trainingCities.find((c) => url === `/jobs/${c.slug}/`);
+  if (!city) return "";
+  return `<h2 style="margin-top:2.5rem">Learn the skills for jobs in ${esc(city.name)}</h2>
+    <p class="muted">Live online classes. The first class is free.</p>
+    <div class="chips">${openCourses.map((c) => `<a class="chip" href="/training/${c.slug}/${city.slug}/">${esc(c.short)} training</a>`).join("")}</div>`;
+}
+
 function listPage({ url, name, h1, title, description, intro, list, groups, eyebrow }) {
   const t = [{ name: "Home", url: "/" }, { name: "Jobs", url: "/jobs/" }, { name, url }];
   return head({ title, description, canonical: url, extraLd: [orgLd, breadcrumbLd(t)], track: "consult" }) + `
@@ -370,6 +379,7 @@ function listPage({ url, name, h1, title, description, intro, list, groups, eyeb
       ${cards(list)}
     </div>
     <p style="margin-top:1.5rem"><a href="/jobs/">See all ${groups.total} jobs</a></p>
+    ${cityCourses(url)}
     ${PROMO}
     ${SAFETY}
   </div>
