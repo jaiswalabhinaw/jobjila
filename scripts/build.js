@@ -109,14 +109,9 @@ ${urls.map((u) => `  <url>
   write("robots.txt", `User-agent: *
 Allow: /
 
-# Generator sources and unrelated older prototypes are not site content
+# Generator sources are not site content
 Disallow: /scripts/
 Disallow: /data/
-Disallow: /bookflip/
-Disallow: /ecomm/
-Disallow: /doctor/
-Disallow: /ngo/
-Disallow: /realestate/
 
 Sitemap: ${site.url}/sitemap.xml
 `);
