@@ -164,7 +164,12 @@
     "walkIn": true,
     "slug": "sutherland-ar-calling-chennai",
     "employerClosingDate": "2027-01-08",
-    "originalPostedDate": "2026-12-14"
+    "originalPostedDate": "2026-12-14",
+    "salaryMin": 250000,
+    "salaryMax": 300000,
+    "salaryUnit": "YEAR",
+    "streetAddress": "A1 Ground Floor, Sriram Gateway Office Parks, Perungalathur",
+    "postalCode": "600063"
   },
   {
     "title": "Customer Support Executive – Banking Voice (Walk-in)",
@@ -184,7 +189,12 @@
     "walkIn": true,
     "slug": "teleperformance-banking-voice-chennai",
     "employerClosingDate": "2027-01-31",
-    "originalPostedDate": "2026-12-17"
+    "originalPostedDate": "2026-12-17",
+    "salaryMin": 225000,
+    "salaryMax": 330000,
+    "salaryUnit": "YEAR",
+    "streetAddress": "Tiruvallur High Road, Pattabiram, Avadi",
+    "postalCode": "600072"
   },
   {
     "title": "Customer Service Executive – Real Estate (Walk-in)",
@@ -326,7 +336,8 @@
     "employmentType": "FULL_TIME",
     "walkIn": true,
     "slug": "metrochem-api-unit4-production-vizag",
-    "originalPostedDate": "2026-12-16"
+    "originalPostedDate": "2026-12-16",
+    "streetAddress": "Plot Nos. 34B, 40B and 60B, J.N. Pharma City, Parawada"
   },
   {
     "title": "Trainee Technical Support Engineer and Trainee Desktop Support Engineer",
@@ -410,7 +421,11 @@
     "walkIn": true,
     "slug": "paradigmit-dmart-picker-packer-hyderabad",
     "salary": "₹15,000–17,000 per month, plus incentives",
-    "originalPostedDate": "2026-12-21"
+    "originalPostedDate": "2026-12-21",
+    "salaryMin": 15000,
+    "salaryMax": 17000,
+    "salaryUnit": "MONTH",
+    "streetAddress": "DMart, Kanchi Gachibowli Road, HUDA Layout, Gopanpalle, Nallagandla"
   },
   {
     "title": "Pharmacist – Retail Store (Walk-in)",
@@ -528,7 +543,8 @@
     "employmentType": "FULL_TIME",
     "walkIn": true,
     "slug": "tech-mahindra-domestic-voice-hyderabad",
-    "originalPostedDate": "2026-12-23"
+    "originalPostedDate": "2026-12-23",
+    "streetAddress": "5th floor, Pranava One, beside Irrum Manzil Metro Station"
   },
   {
     "title": "Software Engineer (Full Stack)",
@@ -611,7 +627,9 @@
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
     "slug": "aculife-healthcare-qc-qa-walk-in-ahmedabad",
-    "originalPostedDate": "2026-12-25"
+    "originalPostedDate": "2026-12-25",
+    "streetAddress": "Near Railway Crossing, Sanand–Viramgam Highway, Village Sachana, Taluka Viramgam",
+    "postalCode": "382150"
   },
   {
     "title": "ITI Operator – Production and Packing",
@@ -628,7 +646,9 @@
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
     "slug": "encube-ethicals-iti-operator-pithampur",
-    "originalPostedDate": "2026-12-24"
+    "originalPostedDate": "2026-12-24",
+    "streetAddress": "Plot No. 113, Smart Industrial Park, near NATRIP, Pithampur Industrial Hub",
+    "postalCode": "454774"
   },
   {
     "title": "Apprentice – Packing, Production and Warehouse",
@@ -729,7 +749,9 @@
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
     "slug": "vasudha-pharma-production-walk-in-visakhapatnam",
-    "originalPostedDate": "2026-12-25"
+    "originalPostedDate": "2026-12-25",
+    "streetAddress": "Plot No. 79, JN Pharma City, Thanam Village, Parawada Mandal, Anakapalli District",
+    "postalCode": "531019"
   },
   {
     "title": "Production, QC, QA, EHS, Microbiology and Engineering (Walk-in)",

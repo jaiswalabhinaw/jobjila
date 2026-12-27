@@ -1,0 +1,113 @@
+# Rules for posting a job
+
+Read this before adding any job to jobjila.com or rolebasedtraining.in.
+
+## 1. Which site
+
+| Job | Site |
+|---|---|
+| Freshers (IT freshers too), local, non-IT, walk-in | jobjila.com |
+| Experienced IT, cloud, presales, QA, service delivery, IT trainers | rolebasedtraining.in |
+
+Never put the same job on both. If it is already on both, set `"mainOnRbt": true`
+on the Jobjila copy. Never delete old jobs.
+
+### Daily mix
+
+Aim for this mix across the 10 daily jobs. If a type has no genuine fresh post that day,
+use another type. Never lower the quality to fill a slot.
+
+| Site | Jobs | Types |
+|---|---|---|
+| rolebasedtraining.in | 5 | 1 IT leadership (10+ years: manager, head, director, VP, CTO), 1 startup tech role, 2 cloud, presales or service delivery, 1 changing skill: AI and data, cyber security, SAP or Salesforce, DevOps, QA |
+| jobjila.com | 5 | 2 walk-ins, 1 IT fresher or internship (startups count), 1 remote or part-time, 1 local non-IT |
+
+Name the type in the first line of the description, for example "Leadership role at a
+funded startup". Call a company a startup or funded only if the source says so.
+
+### LinkedIn posts
+
+- Use public posts found through a normal web search. No bots, no automatic login,
+  no scraping, no auto-connect.
+- Check that the poster works at the company or its hiring partner, that the post is
+  recent, and that the email uses the company's own domain. Leave out posts that fail.
+- Use the post's own link in `applyUrl`. If it only says "2w ago", there is no exact
+  date, so leave `originalPostedDate` out.
+- Use a phone number only if the poster shared it publicly for this job.
+
+## 2. Before writing: open the source page
+
+- Open the company or notice page itself. A search result snippet is not enough.
+- Take only what the source says. Never guess pay, dates, eligibility or duties.
+- Skip the job if there is no HR email or phone, if the last date has passed, or if
+  anyone asks the candidate for money.
+
+## 3. Fields
+
+| Field | Rule |
+|---|---|
+| `title` | The real job title. Add `(Walk-in)` for a walk-in. No "urgent" or "hiring now" |
+| `company`, `location`, `experience`, `skills` | From the source |
+| `email` / `phone` | The HR contact the employer published. At least one |
+| `applyUrl` | The source page, `https://` |
+| `employmentType` | `FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `INTERN` or `TEMPORARY` |
+| `publishedDate` | The day it is added to our site |
+| `originalPostedDate` | The posting date shown on the source. **Leave it out if none is shown. Never use our own date.** Without it the job is on our site but not in Google Jobs |
+| `employerClosingDate` | The last date in the source. For a walk-in, the last walk-in day (required) |
+| `salary` | Pay in words, only if the source gives it |
+| `salaryMin`, `salaryMax`, `salaryUnit` | The same pay as numbers. ₹2.5–3 LPA is `250000`, `300000`, `"YEAR"`. ₹15,000–17,000 a month is `15000`, `17000`, `"MONTH"` |
+| `streetAddress`, `postalCode` | Only when the source gives one exact workplace |
+
+## 4. Description
+
+Write 100 to 200 words in simple English, in your own words. One point per line, in
+this order. Leave out any line the source does not cover.
+
+1. What the job is, and the number of openings.
+2. `The work:` the daily duties.
+3. `What they ask for:` education, experience, languages, skills.
+4. `Hours:` shift, working days, days off. Then benefits.
+5. `Walk-in:` dates and time. `Venue:` full address.
+6. `Interview:` rounds. `Bring:` documents.
+7. `Details are from a public notice; please confirm with HR before you travel.`
+
+If the source really says very little, keep the text short and set `"shortSource": true`.
+Do not fill space with general advice.
+
+## 5. Example
+
+```json
+{
+  "title": "AR Calling – Freshers (Walk-in)",
+  "company": "Example Services",
+  "location": "Perungalathur, Chennai",
+  "experience": "Freshers",
+  "skills": "US healthcare AR calling, English communication",
+  "employmentType": "FULL_TIME",
+  "walkIn": true,
+  "email": "hr@example.com",
+  "applyUrl": "https://example.com/walk-in",
+  "publishedDate": "2026-12-28",
+  "originalPostedDate": "2026-12-27",
+  "employerClosingDate": "2027-01-08",
+  "salary": "₹2.5–3 LPA",
+  "salaryMin": 250000,
+  "salaryMax": 300000,
+  "salaryUnit": "YEAR",
+  "streetAddress": "Ground Floor, Example Tower, Perungalathur",
+  "postalCode": "600063",
+  "description": "Accounts receivable calling for US healthcare. 20 openings; freshers can apply.\nThe work: call insurance companies to check claims and follow up on unpaid balances.\nWhat they ask for: any degree, good spoken English and typing at 30 words a minute.\nHours: night shift at the office, 5 days a week, with Saturday and Sunday off. Cab within 25 km.\nWalk-in: until 8 January 2027, 11:00 AM to 2:00 PM.\nVenue: Ground Floor, Example Tower, Perungalathur, Chennai 600063.\nBring: resume and photo ID.\nDetails are from a public notice; please confirm with HR before you travel."
+}
+```
+
+## 6. Check before pushing
+
+From the jobjila folder, with both repositories side by side:
+
+```bash
+node scripts/check-jobs.js --other ../rolecraft-site/jobs.json
+node scripts/check-jobs.js --file ../rolecraft-site/jobs.json --other data/jobs.json
+```
+
+Fix every `STOP` line. Read every `NOTE` line. Then run `KEEP_LASTMOD=1 node scripts/build.js`
+for Jobjila, push, and open one new job on the live site to see that it loads.

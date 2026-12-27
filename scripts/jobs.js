@@ -22,13 +22,8 @@
  * have at least one open job.
  */
 
-/* When adding a job to data/jobs.json:
-   - originalPostedDate: the date on the notice or source page (YYYY-MM-DD). Leave it
-     out if the source shows no date. Never use the day it was added here.
-   - employerClosingDate: the last date in the notice, including the last walk-in day.
-   - description: duties, who can apply, pay, shift, interview and documents, taken from
-     the source only. Aim for 100 words or more.
-   - mainOnRbt: true when the same job is also on rolebasedtraining.in. */
+/* Rules for adding a job are in JOB-RULES.md. Check new jobs with
+   `node scripts/check-jobs.js` before pushing. */
 const fs = require("fs");
 const path = require("path");
 const jobGuide = require("./job-guide");
@@ -169,6 +164,11 @@ function loadJobs(today) {
       applyUrl: /^https:\/\/[^\s"'<>]+$/.test(str(raw.applyUrl)) ? str(raw.applyUrl) : "",
       publishedDate: DATE.test(str(raw.publishedDate)) ? str(raw.publishedDate) : (DATE.test(str(raw.postedDate)) ? str(raw.postedDate) : ""),
       // Keep portal listing date separate from the employer's verified original post date.
+      salaryMin: Number(raw.salaryMin) > 0 ? Number(raw.salaryMin) : 0,
+      salaryMax: Number(raw.salaryMax) > 0 ? Number(raw.salaryMax) : 0,
+      salaryUnit: ["YEAR", "MONTH", "WEEK", "DAY", "HOUR"].includes(raw.salaryUnit) ? raw.salaryUnit : "",
+      streetAddress: str(raw.streetAddress, 200),
+      postalCode: /^[1-9]\d{5}$/.test(str(raw.postalCode)) ? str(raw.postalCode) : "",
       originalPostedDate: DATE.test(str(raw.originalPostedDate)) ? str(raw.originalPostedDate) : "",
     };
     // The same job is on rolebasedtraining.in: people can still open it here, but only
@@ -438,6 +438,13 @@ function jobLd(j) {
     const [town, ...rest] = j.location.replace(/[()]/g, ",").split(",").map((x) => x.trim()).filter(Boolean);
     const state = rest.find((x) => /^(Gujarat|Madhya Pradesh|Andhra Pradesh|Telangana|Tamil Nadu|Karnataka|Kerala|Maharashtra|Rajasthan|Uttar Pradesh|Haryana|Punjab|Odisha|West Bengal|Bihar|Goa|Himachal Pradesh|Uttarakhand)$/i.test(x));
     ld.jobLocation = { "@type": "Place", address: { "@type": "PostalAddress", addressLocality: town, addressRegion: state, addressCountry: "IN" } };
+  }
+  /* One exact workplace only: an address must not be copied to several cities. */
+  const place = Array.isArray(ld.jobLocation) ? (ld.jobLocation.length === 1 ? ld.jobLocation[0] : null) : ld.jobLocation;
+  if (place && j.streetAddress) place.address.streetAddress = j.streetAddress;
+  if (place && j.postalCode) place.address.postalCode = j.postalCode;
+  if (j.salaryMin && j.salaryUnit) {
+    ld.baseSalary = { "@type": "MonetaryAmount", currency: "INR", value: { "@type": "QuantitativeValue", minValue: j.salaryMin, maxValue: j.salaryMax || j.salaryMin, unitText: j.salaryUnit } };
   }
   if (remote) {
     ld.jobLocationType = "TELECOMMUTE";

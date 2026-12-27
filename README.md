@@ -214,6 +214,9 @@ runs every morning at 06:00 IST to move closed jobs out of the lists, and can
 be run by hand from the Actions tab. It never edits `data/jobs.json` and never
 deletes a job. Running `npm run build` locally does the same.
 
+**Read [JOB-RULES.md](JOB-RULES.md) first.** It says how to write a job, which dates to
+use, and how to check it before pushing.
+
 | Field | Required | Notes |
 |---|---|---|
 | `title`, `company`, `location` | yes | `location` is free text; cities like Noida, Greater Noida, Delhi, Gurugram, Hyderabad are recognised for the city pages |
@@ -223,7 +226,7 @@ deletes a job. Running `npm run build` locally does the same.
 | `skills`, `description`, `salary` | | Shown on the job page |
 | `category` | | `Non-IT` puts it on /jobs/non-it/ |
 | `employmentType` | | `FULL_TIME`, `PART_TIME`, `CONTRACTOR`, `INTERN`, … for Google Jobs |
-| `validThrough` | | `YYYY-MM-DD`; default is 15 days after `publishedDate`. After this date the job leaves the lists and the sitemap; its page stays, marked closed, without `JobPosting` schema |
+| `validThrough` | | `YYYY-MM-DD`; use `employerClosingDate` for the notice's own last date; otherwise a job stays 30 days after `publishedDate`. After this date the job leaves the lists and the sitemap; its page stays, marked closed, without `JobPosting` schema |
 | `walkIn` | | `true` for a walk-in; also detected from "walk-in" in the title or description |
 | `slug` | | URL `/job/<slug>/`; built from company + title when missing |
 
