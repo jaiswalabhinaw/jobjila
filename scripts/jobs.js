@@ -503,7 +503,7 @@ function jobPage(j, used, groups) {
   const subject = `Application for ${j.title} - ${j.company}`;
   const wa = j.phone ? waNumber(j.phone) : "";
   const buttons = [
-    j.email ? `<a class="btn btn-lg" style="background:#0e9384;color:#fff;border:none;" href="mailto:${esc(j.email)}?subject=${encodeURIComponent(subject)}">Email your resume</a>` : "",
+    j.email ? `<a class="btn btn-lg" style="background:#0b766a;color:#fff;border:none;" href="mailto:${esc(j.email)}?subject=${encodeURIComponent(subject)}">Email your resume</a>` : "",
     j.phone ? `<a class="btn btn-line btn-lg" href="tel:${esc(j.phone.replace(/[^\d+]/g, ""))}">Call HR</a>` : "",
     wa ? `<a class="btn btn-wa btn-lg" href="https://wa.me/${wa}?text=${encodeURIComponent(`Hi, I saw the ${j.title} opening at ${j.company} on Jobjila and would like to apply.`)}" target="_blank" rel="noopener">WhatsApp HR</a>` : "",
     j.applyUrl ? `<a class="btn btn-line btn-lg" href="${esc(j.applyUrl)}" target="_blank" rel="nofollow noopener">${j.companyList ? "Apply on the company website" : "Apply on the original listing"}</a>` : "",
@@ -514,7 +514,7 @@ function jobPage(j, used, groups) {
   const facts = [
     ["Company", j.company], ["Location", j.location], ["Experience", j.experience],
     ["Salary", j.salary], ["Skills", j.skills],
-    ["Listed", fmtDate(j.publishedDate)], [j.expired ? "Closed" : "Open until", fmtDate(j.validThrough)],
+    ["Listed", fmtDate(j.publishedDate)], [j.expired ? "Closed" : j.closingKnown ? "Open until" : "Listed here until", fmtDate(j.validThrough)],
   ].filter(([, v]) => v);
 
   const related = groups.all.filter((x) => x !== j && citiesOf(x).some((c) => citiesOf(j).includes(c))).slice(0, 3);

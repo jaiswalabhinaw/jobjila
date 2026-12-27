@@ -101,8 +101,8 @@
 [data-track="cloud"]   { --signal: var(--teal);   --signal-bg: var(--teal-bg); }
 [data-track="itsm"]    { --signal: var(--indigo); --signal-bg: var(--indigo-bg); }
 [data-track="infra"]   { --signal: var(--steel);  --signal-bg: var(--steel-bg); }
-[data-track="consult"] { --signal: var(--ochre);  --signal-bg: var(--ochre-bg); }
-[data-track="data"]    { --signal: var(--pink);   --signal-bg: var(--pink-bg); }
+[data-track="consult"] { --signal: #b04c08;  --signal-bg: var(--ochre-bg); }
+[data-track="data"]    { --signal: #be2660;   --signal-bg: var(--pink-bg); }
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -388,7 +388,7 @@ section > .wrap { padding-block: clamp(3rem, 7vw, 5rem); }
 }
 .rung .amt small {
   display: block; font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase;
-  color: var(--slate-2); font-weight: 500; margin-top: .2rem;
+  color: var(--slate); font-weight: 500; margin-top: .2rem;
 }
 .rung h3 { font-size: var(--s-0); }
 .rung p { font-size: var(--s--1); color: var(--slate); }
@@ -1602,3 +1602,9 @@ form input::placeholder, form textarea::placeholder { color: var(--slate-2); }
 .jbadge{display:inline-block;width:max-content;border-radius:99px;padding:4px 12px;font:800 .8rem system-ui,sans-serif;margin:0 0 8px}.jbadge.hr{background:#d1fae5;color:#065f46}.jbadge.co{background:#dbeafe;color:#1e40af}
 @media(max-width:820px){.jk{grid-template-columns:1fr 1fr}.jk>:last-child{grid-column:span 2;min-height:104px}}@media(prefers-reduced-motion:reduce){.jk a,.jk button{transition:none}}
 .jk[hidden]{display:none}
+
+/* Readable small text: accents that also carry words */
+.honest a { color: #ffb877; }
+.pillar-more { color: color-mix(in srgb, var(--pil, var(--blue)) 72%, #000) !important; }
+.story-tag { color: #be2660 !important; }
+.story-stars { color: #b45309 !important; }

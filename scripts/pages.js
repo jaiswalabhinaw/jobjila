@@ -1113,7 +1113,7 @@ function forCandidates() {
     <h1>You will never pay us a rupee</h1>
     <p>Not for a job, an interview, a placement, a CV review or a "registration". Employers pay us to fill their roles. That is the whole business model, and this page exists so you can hold us to it.</p>
     <div class="btns">
-      <a class="btn btn-lg" href="/jobs/" style="background:#0e9384;color:#fff;border:none;">See latest jobs</a>
+      <a class="btn btn-lg" href="/jobs/" style="background:#0b766a;color:#fff;border:none;">See latest jobs</a>
       <a class="btn btn-line btn-lg" href="/submit-resume/">Submit Your Resume</a>
       <a class="btn btn-wa btn-lg" href="${wa("Hi Jobjila, I am looking for a role.\n\nName:\nCurrent role:\nSkills:\nNotice period:\nLocation:")}" target="_blank" rel="noopener">${WA_ICON}<span>Send us your CV</span></a>
       <a class="btn btn-line btn-lg" href="/recruitment/">Hiring instead?</a>
@@ -1240,7 +1240,7 @@ function submitResume() {
         <input type="hidden" name="_subject" value="New resume submitted - Jobjila">
         <input type="hidden" name="_next" value="https://jobjila.com/submit-resume/thanks/">
 
-        <button type="submit" class="btn btn-lg" style="justify-self: start; background: #0e9384; color: white; border: none; cursor: pointer; padding: 0.875rem 1.75rem; font-weight: 600;">Submit Resume</button>
+        <button type="submit" class="btn btn-lg" style="justify-self: start; background: #0b766a; color: white; border: none; cursor: pointer; padding: 0.875rem 1.75rem; font-weight: 600;">Submit Resume</button>
       </form>
 
       <p class="small muted" style="margin-top: 2rem;">We'll review your submission and reach out if there's a match. Your details are kept confidential.</p>
