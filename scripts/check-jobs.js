@@ -47,5 +47,7 @@ for (const j of fresh) {
   note.forEach((m) => console.log(`  NOTE ${m}`));
   if (stop.length) stops++;
 }
+const linkOnly = fresh.filter((j) => !j.email && !j.phone).length;
+if (fresh.length >= 4 && linkOnly / fresh.length > 0.3) console.log(`\nNOTE ${linkOnly} of ${fresh.length} new jobs have no HR contact. Keep these to 30% a day.`);
 console.log(`\nChecked ${fresh.length} jobs added since ${since}: ${stops ? `${stops} must be fixed before pushing.` : "all can be pushed."}`);
 process.exit(stops ? 1 : 0);

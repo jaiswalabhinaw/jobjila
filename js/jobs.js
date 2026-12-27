@@ -61,6 +61,8 @@
     order.forEach(function (c) { list.insertBefore(c, empty); });
   }
 
+  var kind = ""; /* the big box that is switched on: hr, company, walkin or fresher */
+
   function render() {
     var q = (roleIn.value || "").trim().toLowerCase();
     var day = dateIn ? dateIn.value : "";
@@ -70,6 +72,7 @@
     cards.forEach(function (c) {
       var ok = true;
       if (city && (" " + (c.getAttribute("data-city") || "") + " ").indexOf(" " + city + " ") === -1) ok = false;
+      if (ok && kind && !has(c, kind)) ok = false;
       if (ok && band && !expMatch(c, band)) ok = false;
       if (ok && q && (c.getAttribute("data-q") || "").indexOf(q) === -1) ok = false;
       if (ok && day && c.getAttribute("data-date") !== day) ok = false;
@@ -81,6 +84,31 @@
       : "No jobs match these filters. Try fewer filters.";
     empty.hidden = shown !== 0;
     count.textContent = shown === cards.length ? baseText : shown + " of " + cards.length + " jobs";
+  }
+
+  var box = document.getElementById("jobKinds");
+  var allBtn = document.getElementById("jobKindAll");
+  var tiles = box ? Array.prototype.slice.call(box.querySelectorAll("button")) : [];
+  var asked = (location.search.match(/[?&]show=([a-z]+)/) || [])[1];
+  function has(card, k) { return (" " + (card.getAttribute("data-kind") || "") + " ").indexOf(" " + k + " ") !== -1; }
+  function setKind(k) {
+    kind = k;
+    tiles.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-kind") === k)); });
+    allBtn.hidden = !k;
+    render();
+  }
+  if (box && allBtn) {
+    box.hidden = false;
+    tiles.forEach(function (b) {
+      var k = b.getAttribute("data-kind");
+      b.querySelector("[data-n]").textContent = cards.filter(function (c) { return has(c, k); }).length;
+      b.addEventListener("click", function () {
+        setKind(kind === k ? "" : k);
+        count.scrollIntoView({ block: "center", behavior: "smooth" });
+      });
+    });
+    allBtn.addEventListener("click", function () { setKind(""); });
+    if (asked && tiles.some(function (b) { return b.getAttribute("data-kind") === asked; })) setKind(asked);
   }
 
   form.hidden = false;

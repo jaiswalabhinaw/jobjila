@@ -196,7 +196,7 @@ function loadJobs(today) {
     j.url = `/job/${slug}/`;
     out.push(j);
   }
-  return out.sort((a, b) => b.publishedDate.localeCompare(a.publishedDate) || a.title.localeCompare(b.title));
+  return out.sort((a, b) => b.publishedDate.localeCompare(a.publishedDate) || Boolean(b.email || b.phone) - Boolean(a.email || a.phone) || a.title.localeCompare(b.title));
 }
 
 const newest = (list) => list.reduce((m, j) => (j.publishedDate > m ? j.publishedDate : m), "");
@@ -214,9 +214,9 @@ const PROMO = JOIN + `<aside class="job-promo">
 const USP = `<div class="job-usp">
       <h2>Apply directly to HR. No hide and seek.</h2>
       <p class="job-usp-tag">Apply directly to HR + training to crack the job</p>
-      <p>See the recruiter's real email or phone, apply in one tap, and follow up yourself, unlike job sites where you never know who gets your CV.</p>
+      <p>See the recruiter's real email or phone, or the company's own apply page, apply in one tap, and follow up yourself, unlike job sites where you never know who gets your CV.</p>
       <ul>
-        <li>Real HR contact on every job</li>
+        <li>No middleman: HR contact or company apply link</li>
         <li>Talk and follow up directly</li>
         <li>Fresh jobs added daily</li>
       </ul>
@@ -224,17 +224,33 @@ const USP = `<div class="job-usp">
 
 const SAFETY = `<p class="small muted" style="margin-top:2rem">Jobs are collected from public hiring posts with an HR contact and from companies' own career pages. Apply directly to the employer. Nobody should ask you for money for a job or an interview. We never charge candidates anything. <a href="/for-candidates/">How we work with candidates</a>.</p>`;
 
+/* Big boxes that filter the list: the HR contact is what makes this site different. */
+const KINDS = `<h2 class="jk-head">No middleman. Talk to HR directly.</h2>
+    <p class="jk-sub">Tap a box to see only those jobs.</p>
+    <div class="jk" id="jobKinds" role="group" aria-label="Kind of job" hidden>
+      <button class="hr" type="button" data-kind="hr" aria-pressed="false"><span class="ic" aria-hidden="true">📞</span><b>Talk to HR</b><small>Call or email the recruiter yourself. Follow up directly.</small><span class="n" data-n></span></button>
+      <button class="k3" type="button" data-kind="walkin" aria-pressed="false"><span class="ic" aria-hidden="true">🚶</span><b>Walk-in</b><small>Go with your resume. Date and address given.</small><span class="n" data-n></span></button>
+      <button class="k4" type="button" data-kind="fresher" aria-pressed="false"><span class="ic" aria-hidden="true">🎓</span><b>Freshers</b><small>No experience or up to 1 year.</small><span class="n" data-n></span></button>
+      <button class="co" type="button" data-kind="company" aria-pressed="false"><span class="ic" aria-hidden="true">🏢</span><b>Company Direct</b><small>Apply on the company’s own career page.</small><span class="n" data-n></span></button>
+    </div>
+    <button type="button" class="jk-all" id="jobKindAll" hidden>✕ Show all jobs</button>`;
+
+const hasHr = (j) => Boolean(j.email || j.phone);
+
 function card(j) {
   const r = yearRange(j.experience);
+  const kinds = [hasHr(j) ? "hr" : "company", j.walkIn ? "walkin" : "", r && r[0] === 0 ? "fresher" : ""].filter(Boolean).join(" ");
   const attrs = [
     `data-city="${esc(citiesOf(j).map((c) => c.slug).join(" "))}"`,
     `data-q="${esc([j.title, j.company, j.skills, j.category, j.location].join(" ").toLowerCase())}"`,
     `data-date="${esc(j.publishedDate)}"`,
+    `data-kind="${kinds}"`,
     r ? `data-ylo="${r[0]}" data-yhi="${r[1] === Infinity ? "inf" : r[1]}"` : "",
   ].filter(Boolean).join(" ");
   return `<article class="course-card job-card" ${attrs}>
         <span class="strip"></span>
         <div class="body">
+          <span class="jbadge ${hasHr(j) ? "hr" : "co"}">${hasHr(j) ? "📞 Talk to HR" : "🏢 Company Direct"}</span>
           <h3><a href="${j.url}">${esc(j.title)}</a></h3>
           <span class="job-co">${esc(j.company)}</span>
           <span class="chips">${[j.location, j.experience].filter(Boolean).map((c) => `<span class="chip chip-line">${esc(c)}</span>`).join("")}${j.walkIn ? `<span class="chip chip-line">Walk-in</span>` : ""}</span>
@@ -286,12 +302,13 @@ function jobsHub(all, groups, updated) {
     ${crumb(t)}
     <span class="eyebrow">Jobs</span>
     <h1>Latest jobs, with the HR contact</h1>
-    <p>Local, non-IT, fresher and walk-in jobs every morning, each with the employer's own email or phone. Filter, open the job, and apply directly. Free, and it always will be.</p>
+    <p>Local, non-IT, fresher and walk-in jobs every morning, with the employer's own email or phone, or the company's apply page. Filter, open the job, and apply directly. Free, and it always will be.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
+    ${KINDS}
     ${USP}
     ${browse(groups, "/jobs/")}
     <form class="job-filters" id="jobFilters" role="search" aria-label="Filter jobs" hidden>
@@ -347,7 +364,7 @@ function jobsHub(all, groups, updated) {
     ${faqBlock(COMMON_FAQS, "Questions about these jobs").replace('style="margin-top:3rem"', "")}
   </div>
 </section>
-<script src="/js/jobs.js?v=20261222" defer></script>
+<script src="/js/jobs.js?v=20261228" defer></script>
 ` + footer();
 }
 

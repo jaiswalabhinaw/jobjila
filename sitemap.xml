@@ -169,12 +169,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://jobjila.com/job/rubrik-product-management-intern-bengaluru/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://jobjila.com/job/vasudha-pharma-production-walk-in-visakhapatnam/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
@@ -200,6 +194,12 @@
   </url>
   <url>
     <loc>https://jobjila.com/job/theon-pharmaceuticals-walk-in-baddi/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/rubrik-product-management-intern-bengaluru/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

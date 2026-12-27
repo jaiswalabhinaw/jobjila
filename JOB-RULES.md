@@ -37,6 +37,14 @@ Post up to 10 jobs a day on each site, at most 2 from one company. Post fewer wh
 are good. Do not post every job the finder shows: each job needs its own written
 description, and many copied pages at once can hurt the whole site in Google.
 
+### HR contact first
+
+Both sites promise: no middleman, talk to HR directly. So of the jobs added in a day, at
+least 70% must have an HR email or phone, and at most 30% may be company-list jobs with
+only an apply link (3 in 10). Use company-list jobs where HR contacts are rare:
+leadership, large tech companies and startups. The site shows the label by itself:
+`Talk to HR` or `Company Direct`.
+
 ### Daily mix
 
 Aim for this mix for the first 5 jobs on each site. If a type has no genuine fresh post that day,

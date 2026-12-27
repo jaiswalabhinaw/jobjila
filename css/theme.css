@@ -1588,3 +1588,17 @@ form input::placeholder, form textarea::placeholder { color: var(--slate-2); }
   #career-kit-cta:not([style*="top"]) { bottom: 1.375rem !important; }
   .site-footer { padding-bottom: 4.5rem; }
 }
+
+/* Job kind boxes and badges on the jobs pages (scripts/jobs.js) */
+.jk-head{margin:0 0 4px;font:800 clamp(1.5rem,5vw,2.2rem)/1.15 system-ui,sans-serif;color:var(--ink)}.jk-sub{margin:0 0 14px;color:var(--ink-2)}
+.jk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.jk a,.jk button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:132px;padding:16px;border:3px solid transparent;border-radius:18px;color:#fff;text-align:left;text-decoration:none;font:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(15,35,60,.16);transition:transform .15s}
+.jk a:hover,.jk button:hover{transform:translateY(-2px)}.jk button:focus-visible,.jk a:focus-visible{outline:3px solid #0f172a;outline-offset:2px}
+.jk .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.92);font-size:1.5rem;line-height:1;margin-bottom:6px}.jk b{font:800 1.15rem system-ui,sans-serif;color:#fff}.jk small{font:500 .84rem/1.35 system-ui,sans-serif;color:#fff}.jk .n{position:absolute;top:14px;right:16px;font:800 1.7rem system-ui,sans-serif;color:#fff}
+.jk .hr{grid-column:span 2;background:linear-gradient(135deg,#065f46,#0d8a5f)}.jk .hr .ic{width:62px;height:62px;font-size:2rem}.jk .hr b{font-size:clamp(1.4rem,4.5vw,1.8rem)}.jk .hr small{font-size:.95rem}.jk .hr .n{font-size:2.3rem}.jk .hr[aria-pressed="true"]::after{top:64px}
+.jk .co{background:linear-gradient(135deg,#1e40af,#2563eb)}.jk .k3{background:linear-gradient(135deg,#9a3412,#c2410c)}.jk .k4{background:linear-gradient(135deg,#5b21b6,#7c3aed)}
+.jk [aria-pressed="true"]{border-color:#fbbf24;box-shadow:0 0 0 3px rgba(251,191,36,.45)}.jk [aria-pressed="true"]::after{content:"✓ Showing";position:absolute;right:14px;top:50px;background:#fbbf24;color:#1f2937;border-radius:99px;padding:2px 10px;font:800 .74rem system-ui,sans-serif}
+.jk-all{display:block;width:max-content;margin:-8px 0 18px;padding:9px 16px;border:2px solid #0e2b43;border-radius:99px;background:#fff;color:#0e2b43;font:700 .92rem system-ui,sans-serif;cursor:pointer}.jk-all[hidden]{display:none}
+.jbadge{display:inline-block;width:max-content;border-radius:99px;padding:4px 12px;font:800 .8rem system-ui,sans-serif;margin:0 0 8px}.jbadge.hr{background:#d1fae5;color:#065f46}.jbadge.co{background:#dbeafe;color:#1e40af}
+@media(max-width:820px){.jk{grid-template-columns:1fr 1fr}.jk>:last-child{grid-column:span 2;min-height:104px}}@media(prefers-reduced-motion:reduce){.jk a,.jk button{transition:none}}
+.jk[hidden]{display:none}
