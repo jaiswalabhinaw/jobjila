@@ -343,7 +343,7 @@ function footer() {
   const phone = "+91 " + site.whatsapp.slice(2, 7) + " " + site.whatsapp.slice(7);
   const links = [
     ["/", "Home"], ["/solutions/", "Solutions"], ["/it-advisory/", "Consulting"],
-    ["/recruitment/", "Talent &amp; Hiring"], ["/training/", "Training"], ["/marketplace/", "Courses"], ["/#teach", "Teach with us"], ["/locations/", "Locations"],
+    ["/recruitment/", "Talent &amp; Hiring"], ["/training/", "Training"], ["/marketplace/", "Courses"], ["https://rolebasedtraining.in/lms/studio.html", "Teach with us"], ["/locations/", "Locations"],
     ["/partners/", "Partner Network"], ["/portfolio/", "Portfolio"],
     ["/blog/", "Resources"], ["/about/", "About"], ["/contact/", "Contact"],
     ["/it-support/", "IT Support"],
