@@ -9,6 +9,9 @@ Pull the latest code of both repositories first. Then:
 1. Add jobs to **both** sites, up to 10 each. If one site gets none, say why.
 2. Look first for IT jobs with an HR email or phone. Then run `scripts/find-jobs.py` in the
    rolecraft-site repo. Jobs with only a company apply link: up to 30% a day, at most 2 per company.
+   **When rolebasedtraining.in has no HR-contact IT job that day:** up to 5 company-list jobs may
+   still go live there, as long as apply-link jobs stay under 30% of all jobs on that site.
+   Do not take down a job that is already live because of the 30% limit: people may have its link.
 3. Always fill `originalPostedDate` from the notice. For walk-ins, also set `walkIn` and
    `employerClosingDate`. If the notice shows no date, leave `originalPostedDate` out. Never guess.
 4. Mix the kinds on Jobjila: not only pharma. Add sales, office, BPO and fresher jobs.
