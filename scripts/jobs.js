@@ -18,8 +18,8 @@
  * passed (15 days after publishedDate when not given) it leaves the lists and
  * the sitemap, and its own page stays up marked as closed, without JobPosting
  * schema. Old entries are removed from data/jobs.json by hand once a month;
- * only then does the job's page go. City and kind pages exist only while they
- * have at least one open job.
+ * only then does the job's page go. A city or kind page without an open job
+ * stays and says so (scripts/closed-lists.js).
  */
 
 /* Rules for adding a job are in JOB-RULES.md. Check new jobs with
@@ -28,6 +28,7 @@ const fs = require("fs");
 const path = require("path");
 const jobGuide = require("./job-guide");
 const jobShort = require("./job-short");
+const closedLists = require("./closed-lists");
 const {
   ROOT, site, esc, write, fmtDate, head, footer, crumb, faqBlock,
   orgLd, breadcrumbLd, faqLd, TITLE_MAX, openCourses, cities: trainingCities,
@@ -637,7 +638,10 @@ function buildJobs() {
   /* Every job keeps its page, open or closed; closed ones say so. */
   for (const j of every) write(path.join("job", j.slug, "index.html"), jobPage(j, used, groups));
 
-  prune("jobs", new Set([...cityPages, ...rolePages].map((p) => p.slug)));
+  /* A list without an open job keeps its page, so its link never breaks. */
+  const open = new Set([...cityPages, ...rolePages].map((p) => p.slug));
+  const closed = closedLists([...CITIES, ...ROLES], open, (url) => `${browse(groups, url)}<div class="cards">${cards(all.slice(0, 6))}</div>`);
+  prune("jobs", new Set([...open, ...closed]));
   /* A job page goes only when its entry has been taken out of data/jobs.json. */
   prune("job", new Set(every.map((j) => j.slug)));
 

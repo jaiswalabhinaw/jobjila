@@ -1,0 +1,22 @@
+name: Feature guard
+
+# Fails when a page, a job, a button or a function went away. It only reads.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 2 * * *"   # 08:00 IST, after the daily rebuild
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - run: python3 scripts/feature-guard.py --check

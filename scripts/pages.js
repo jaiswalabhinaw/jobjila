@@ -86,8 +86,8 @@ function marketplace() {
     return `<div class="rbt-cell mk-item"><a class="rbt-course" href="/training/${c.slug}/"><strong style="background:linear-gradient(135deg,#09243b,#14507a)">${lib.esc(c.name)}</strong><span>${lib.esc(c.tagline || c.short || "")}</span><small>${lib.esc([c.duration, c.level].filter(Boolean).join(" · "))} · Live online</small><b>See the syllabus →</b></a><div class="rbt-acts"><a class="rbt-buy" href="${lib.wa(msg)}" target="_blank" rel="noopener">Buy on WhatsApp</a><a class="rbt-share" href="https://wa.me/?text=${encodeURIComponent(`*${c.name}*\n${site.url}/training/${c.slug}/`)}" target="_blank" rel="noopener">↗ Share</a></div></div>`;
   };
   return head({
-    title: "Course Marketplace: Presales, Cloud, Data Centre and IT Courses | Jobjila",
-    description: "All courses in one place. Recorded courses in presales, data centre design, RFP and disaster recovery, and live weekend courses in cloud, ITIL and infrastructure. Buy on WhatsApp.",
+    title: "Course Marketplace: Presales, Cloud and IT | Jobjila",
+    description: "Recorded courses in presales, data centre design, RFP and disaster recovery, and live weekend courses in cloud, ITIL and infrastructure. Buy on WhatsApp.",
     canonical: "/marketplace/",
   }) + `
 <section class="page-hero" data-pillar="training">
