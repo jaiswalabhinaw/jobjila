@@ -145,6 +145,7 @@ function audit() {
     for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
       if (e.isDirectory()) { if (!SKIP.has(e.name)) walk(path.join(dir, e.name)); continue; }
       if (!e.name.endsWith(".html")) continue;
+      if (dir === ROOT && /^google[0-9a-z]+\.html$/.test(e.name)) continue; /* Google ownership file, not a page */
       const rel = path.relative(ROOT, path.join(dir, e.name));
       const html = fs.readFileSync(path.join(dir, e.name), "utf8");
       const title = unesc((html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "");
