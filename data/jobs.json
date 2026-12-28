@@ -877,7 +877,10 @@
     "validThrough": "2026-12-29",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
-    "slug": "graviti-pharmaceuticals-qc-walk-in-hyderabad"
+    "slug": "graviti-pharmaceuticals-qc-walk-in-hyderabad",
+    "walkIn": true,
+    "originalPostedDate": "2026-12-28",
+    "employerClosingDate": "2026-12-29"
   },
   {
     "title": "Production, QA, QC, R&D, EHS and Maintenance (Walk-in)",
@@ -893,7 +896,10 @@
     "validThrough": "2027-01-02",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
-    "slug": "hy-gro-chemicals-walk-in-hyderabad-visakhapatnam"
+    "slug": "hy-gro-chemicals-walk-in-hyderabad-visakhapatnam",
+    "walkIn": true,
+    "originalPostedDate": "2026-12-27",
+    "employerClosingDate": "2027-01-02"
   },
   {
     "title": "Production and Quality Trainees – Freshers Mega Walk-in",
@@ -909,7 +915,10 @@
     "validThrough": "2026-12-29",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
-    "slug": "msn-laboratories-freshers-walk-in-hyderabad"
+    "slug": "msn-laboratories-freshers-walk-in-hyderabad",
+    "walkIn": true,
+    "originalPostedDate": "2026-12-27",
+    "employerClosingDate": "2026-12-29"
   },
   {
     "title": "API Production – Trainee Officer to Senior Executive (Walk-in)",
@@ -925,7 +934,10 @@
     "validThrough": "2026-12-30",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
-    "slug": "zydus-lifesciences-api-production-walk-in-ankleshwar"
+    "slug": "zydus-lifesciences-api-production-walk-in-ankleshwar",
+    "walkIn": true,
+    "originalPostedDate": "2026-12-27",
+    "employerClosingDate": "2026-12-30"
   },
   {
     "title": "Manufacturing Operator – Production (Walk-in)",
@@ -933,7 +945,7 @@
     "location": "SAS Nagar, Mohali, Punjab",
     "experience": "2–5 years",
     "skills": "Granulation, compression, regulated pharma production",
-    "description": "Walk-in for multiskilled granulation operators with compression experience, or candidates with a one-year production apprenticeship in granulation and compression. ITI or Diploma, 2–5 years, regulatory pharma exposure needed.\nWalk-in: 28 to 31 December 2026, 11:00 AM to 4:00 PM.\nVenue: Sun Pharmaceutical Industries Ltd., SAS Nagar, Mohali, Punjab 160071.\nIf you can't attend, email your CV to HR. Details are from a public walk-in notice; please confirm with HR before you travel.",
+    "description": "Walk-in for Manufacturing Operator in the Production department of Sun Pharmaceutical Industries at Mohali.\nThe work: run granulation, with skills in compression too, in a regulated pharma plant.\nWhat they ask for: ITI or Diploma, and 2–5 years of experience in a regulatory pharma environment. The notice also lists candidates who completed a one-year production apprenticeship in granulation and compression.\nWalk-in: 28 to 31 December 2026, 11:00 AM to 4:00 PM.\nVenue: Sun Pharmaceutical Industries Ltd., SAS Nagar, Mohali, Punjab 160071.\nIf you can't attend, email your CV to HR.\nDetails are from a public notice; please confirm with HR before you travel.",
     "email": "Bhagesh.Sharma@sunpharma.com",
     "phone": "",
     "applyUrl": "https://pharmabharat.com/sun-pharma-is-hiring-for-manufacturing-operator-production/",
@@ -941,6 +953,60 @@
     "validThrough": "2026-12-31",
     "category": "Non-IT",
     "employmentType": "FULL_TIME",
-    "slug": "sun-pharma-manufacturing-operator-walk-in-mohali"
+    "slug": "sun-pharma-manufacturing-operator-walk-in-mohali",
+    "walkIn": true,
+    "originalPostedDate": "2026-12-26",
+    "employerClosingDate": "2026-12-31"
+  },
+  {
+    "title": "Customer Support Executive – Tamil or Malayalam (Freshers)",
+    "company": "Teleperformance",
+    "location": "Marathahalli, Bengaluru",
+    "experience": "Freshers can apply",
+    "skills": "English with Tamil or Malayalam, customer support calls",
+    "employmentType": "FULL_TIME",
+    "phone": "8971074281",
+    "recruiter": "Umme",
+    "applyUrl": "https://careerstn.com/teleperformance-tamil-voice-process-recruitment-2026-2/",
+    "publishedDate": "2026-12-28",
+    "originalPostedDate": "2026-12-27",
+    "salary": "₹16,500 a month take-home",
+    "category": "Non-IT",
+    "slug": "teleperformance-tamil-malayalam-voice-bengaluru",
+    "description": "Customer support by phone for a domestic voice process. Freshers can apply.\nThe work: answer customer calls, give the right solution and keep the company's service standards.\nWhat they ask for: undergraduates and graduates who speak English, and Tamil or Malayalam. You must be able to work from the Bengaluru office.\nHours: day shift, 6 days a week, with one rotational day off.\nPay: ₹16,500 a month take-home.\nInterview: in person at Smartworks DSR Techno Cube, Kundalahalli Gate, Marathahalli, Bengaluru. Call or WhatsApp the HR contact first to confirm the day and time.\nDetails are from a public notice; please confirm with HR before you travel."
+  },
+  {
+    "title": "Quality Engineers and Quality Manager – Residential Construction (Walk-in)",
+    "company": "Casagrand",
+    "location": "Kundrathur, Chennai",
+    "experience": "Experienced in residential construction",
+    "skills": "Construction quality checks, residential projects",
+    "employmentType": "FULL_TIME",
+    "walkIn": true,
+    "email": "sathish.r@casagrand.co.in",
+    "applyUrl": "https://t.me/Walk_in_Interview/19958",
+    "publishedDate": "2026-12-28",
+    "originalPostedDate": "2026-12-24",
+    "employerClosingDate": "2026-12-29",
+    "validThrough": "2026-12-29",
+    "category": "Non-IT",
+    "shortSource": true,
+    "slug": "casagrand-quality-engineer-walk-in-chennai",
+    "description": "Walk-in at the home builder Casagrand for its quality engineering and management teams.\nOpen positions: Junior Quality Engineer, Senior Quality Engineer and Quality Manager.\nWhat they ask for: experience in the residential construction industry. The notice does not give the number of years.\nWalk-in: Tuesday 29 December 2026, from 9:00 AM.\nVenue: Casagrand Massimo, Kundrathur, Chennai.\nIf you can't attend, email your updated resume to HR.\nDetails are from a public notice; please confirm with HR before you travel."
+  },
+  {
+    "title": "Business Development Executive (Sales Assistant)",
+    "company": "Tide",
+    "location": "Hyderabad",
+    "experience": "Earlier customer service or telesales experience",
+    "skills": "Telesales, customer onboarding, English communication",
+    "employmentType": "FULL_TIME",
+    "companyList": "Tide",
+    "applyUrl": "https://job-boards.greenhouse.io/tide/jobs/8231411003",
+    "publishedDate": "2026-12-28",
+    "originalPostedDate": "2026-12-10",
+    "category": "Non-IT",
+    "slug": "tide-business-development-executive-hyderabad",
+    "description": "Sales role in Hyderabad at Tide, a UK company that offers business accounts and admin tools to small businesses.\nThe work: call people who downloaded the Tide app but did not finish sign-up, and guide them through it. Work with the KYC team on documents, call existing members to offer suitable products, and find your own leads. The listing also mentions meeting prospects in person.\nWhat they ask for: excellent spoken and written English, earlier customer service or telesales work, comfort with cold calls and sales targets. Knowledge of KYC, compliance or fintech helps.\nBenefits listed: 25 days of paid leave, health and dental insurance, and flexible working from home.\nPay is not mentioned in the listing."
   }
 ]

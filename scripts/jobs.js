@@ -237,6 +237,13 @@ const KINDS = `<h2 class="jk-head">No middleman. Talk to HR directly.</h2>
 
 const hasHr = (j) => Boolean(j.email || j.phone);
 
+/* The Chandigarh page also covers Mohali and Panchkula, but Google must get the real town. */
+const townOf = (c, location) => {
+  const near = c.slug === "chandigarh" && !/chandigarh/i.test(location) && /mohali|panchkula/i.exec(location);
+  if (!near) return { addressLocality: c.name, addressRegion: c.region || undefined };
+  return /mohali/i.test(near[0]) ? { addressLocality: "Mohali", addressRegion: "Punjab" } : { addressLocality: "Panchkula", addressRegion: "Haryana" };
+};
+
 function card(j) {
   const r = yearRange(j.experience);
   const kinds = [hasHr(j) ? "hr" : "company", j.walkIn ? "walkin" : "", r && r[0] === 0 ? "fresher" : ""].filter(Boolean).join(" ");
@@ -449,7 +456,7 @@ function jobLd(j) {
   if (cities.length) {
     ld.jobLocation = cities.map((c) => ({
       "@type": "Place",
-      address: { "@type": "PostalAddress", addressLocality: c.name, addressRegion: c.region || undefined, addressCountry: "IN" },
+      address: { "@type": "PostalAddress", ...townOf(c, j.location), addressCountry: "IN" },
     }));
   } else if (!remote) {
     /* "Vapi, Gujarat" or "Pithampur, Dhar (Madhya Pradesh)": town first, state if written */
