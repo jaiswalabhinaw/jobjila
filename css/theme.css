@@ -1620,3 +1620,17 @@ form input::placeholder, form textarea::placeholder { color: var(--slate-2); }
 .yt-play { position: absolute; right: 1.25rem; top: 50%; width: 64px; height: 64px; margin-top: -32px; display: grid; place-items: center; border-radius: 50%; background: #dc2626; font-size: 1.5rem; padding-left: 4px; }
 .yt-lite:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
 .yt-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; }
+
+/* Course cards from RoleBasedTraining.in */
+#rbtCourses { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 16px; }
+.rbt-cell { display: flex; flex-direction: column; gap: 8px; }
+#all-courses { font-family: var(--f-sans); }
+.rbt-course { flex: 1; display: flex; flex-direction: column; gap: 8px; background: #fff; border: 1px solid #d8e2e6; border-radius: 16px; overflow: hidden; color: #17324a; text-decoration: none; padding-bottom: 16px; }
+.rbt-course > * { margin: 0 16px; }
+.rbt-course strong { margin: 0; padding: 44px 16px 14px; color: #fff; font-size: 1.12rem; line-height: 1.25; overflow-wrap: anywhere; }
+.rbt-course span { font-size: .94rem; overflow-wrap: anywhere; }
+.rbt-course small { color: #526478; font-size: .85rem; }
+.rbt-course b { margin-top: auto; color: #0f766e; }
+.rbt-course:hover, .rbt-course:focus-visible { border-color: #0f766e; text-decoration: none; }
+.rbt-share { align-self: flex-start; background: #128c4a; color: #fff; text-decoration: none; font-weight: 700; font-size: .88rem; border-radius: 99px; padding: 9px 16px; }
+.rbt-share:hover { color: #fff; }

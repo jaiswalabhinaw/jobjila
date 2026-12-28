@@ -128,7 +128,16 @@ function home() {
   </div>
 </div>
 
-${require("../data/videos.json").home}<section class="sunk">
+${require("../data/videos.json").home}<section id="all-courses">
+  <div class="wrap">
+    <h2>All courses</h2>
+    <p>Choose a course to see its lessons. Delivered on RoleBasedTraining.in.</p>
+    <div id="rbtCourses"><a class="rbt-course" href="https://rolebasedtraining.in/course/"><strong style="background:linear-gradient(135deg,#065f46,#0d9488)">Presales Masterclass</strong><span>From qualification and discovery to sizing, RFP bids and commercial proposals.</span><b>See the course →</b></a></div>
+  </div>
+  <script src="/js/courses.js" defer></script>
+</section>
+
+<section class="sunk">
   <div class="wrap">
     <div class="howit">
       <div class="howit-top">
