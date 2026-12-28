@@ -2,6 +2,20 @@
 
 Read this before adding any job to jobjila.com or rolebasedtraining.in.
 
+## Every day (updated 28 December 2026)
+
+Pull the latest code of both repositories first. Then:
+
+1. Add jobs to **both** sites, up to 10 each. If one site gets none, say why.
+2. Look first for IT jobs with an HR email or phone. Then run `scripts/find-jobs.py` in the
+   rolecraft-site repo. Jobs with only a company apply link: up to 30% a day, at most 2 per company.
+3. Always fill `originalPostedDate` from the notice. For walk-ins, also set `walkIn` and
+   `employerClosingDate`. If the notice shows no date, leave `originalPostedDate` out. Never guess.
+4. Mix the kinds on Jobjila: not only pharma. Add sales, office, BPO and fresher jobs.
+5. Before every push, run `scripts/check-jobs.js` for both sites (section 6). If it says STOP,
+   fix the job first.
+6. After the push, report the number of jobs on each site, and any job you skipped and why.
+
 ## 1. Which site
 
 | Job | Site |
