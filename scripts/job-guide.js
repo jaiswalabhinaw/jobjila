@@ -50,5 +50,6 @@ module.exports = function jobGuide(j, esc) {
 <h3>Practise these before the interview</h3>
 <ul>${(family ? family[1] : GENERAL).map((q) => `<li>${esc(q)}</li>`).join("")}</ul>
 <h3>Before you apply</h3>
-<ul><li>Put your matching skills${skills.length ? ` (${esc(skills.slice(0, 3).join(", "))})` : ""} near the top of your resume.</li><li>Write the job title in your email subject.</li><li>Check on the original listing that the vacancy is still open.</li><li>Never pay anyone for a job or an interview.</li></ul>`;
+<ul><li>Put your matching skills${skills.length ? ` (${esc(skills.slice(0, 3).join(", "))})` : ""} near the top of your resume.</li><li>Write the job title in your email subject.</li><li>Check on the original listing that the vacancy is still open.</li><li>Never pay anyone for a job or an interview.</li></ul>
+<p>Helpful guides: ${j.email ? `<a href="/blog/how-to-email-hr-for-a-job/">how to email HR for a job</a>` : ""}${j.email && j.walkIn ? " and " : ""}${j.walkIn ? `<a href="/blog/walk-in-interview-checklist/">what to carry to a walk-in</a>` : ""}${!j.email && !j.walkIn ? `<a href="/blog/how-to-email-hr-for-a-job/">how to write to HR about a job</a>` : ""}.</p>`;
 };

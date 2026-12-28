@@ -345,6 +345,8 @@ function footer() {
     ["/recruitment/", "Talent &amp; Hiring"], ["/training/", "Training"], ["/locations/", "Locations"],
     ["/partners/", "Partner Network"], ["/portfolio/", "Portfolio"],
     ["/blog/", "Resources"], ["/about/", "About"], ["/contact/", "Contact"],
+    ["/it-support/", "IT Support"],
+    ["/network/", "Consultant Network"],
   ];
   const half = Math.ceil(links.length / 2);
   const col = (set) => `<ul class="flist">${set.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul>`;
