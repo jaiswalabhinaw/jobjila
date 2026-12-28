@@ -285,3 +285,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 ;(()=>{function careerRoadmapLink(){if(document.getElementById('career-roadmap-link'))return;const main=document.querySelector('main');if(!main)return;const a=document.createElement('a');a.id='career-roadmap-link';a.href='https://rolebasedtraining.in/career-roadmap.html';a.textContent='Free Career Growth Roadmap →';a.style.cssText='display:block;margin:12px auto;padding:12px 16px;max-width:960px;background:#eaf2ff;color:#164b9c;border:1px solid #c5d9f5;border-radius:10px;font-weight:700;text-decoration:none';main.prepend(a)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',careerRoadmapLink);else careerRoadmapLink()})();
 
 ;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||typeof window.gtag!=='function')return;var u;try{u=new URL(a.href,location.href)}catch{return}var name='';if(u.hostname==='rolebasedtraining.in')name='training_site_click';else if(u.origin===location.origin&&/^\/job\//.test(u.pathname))name='job_detail_click';else if(/^mailto:|^tel:/.test(a.href)||a.matches('[data-apply]')||/^apply\b/i.test(a.textContent.trim()))name='job_apply_click';if(name)window.gtag('event',name,{site_name:'jobjila',page_path:location.pathname});});
+
+/* Video cards load the YouTube player only after a click */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.yt-lite');
+  if (!b) return;
+  var f = document.createElement('iframe');
+  f.className = 'yt-frame';
+  f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&start=' + (b.dataset.start || 0);
+  f.title = (b.getAttribute('aria-label') || 'Video').replace('Play the video: ', '');
+  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  f.allowFullscreen = true;
+  b.replaceWith(f);
+});

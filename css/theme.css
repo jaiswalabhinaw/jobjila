@@ -1608,3 +1608,15 @@ form input::placeholder, form textarea::placeholder { color: var(--slate-2); }
 .pillar-more { color: color-mix(in srgb, var(--pil, var(--blue)) 72%, #000) !important; }
 .story-tag { color: #be2660 !important; }
 .story-stars { color: #b45309 !important; }
+
+/* Home: one-minute videos on the left, a full case study video on the right */
+.learn-two { display: grid; gap: 2.5rem; align-items: start; }
+@media (min-width: 960px) { .learn-two { grid-template-columns: 1fr 1fr; } }
+.learn-case p { margin: .6rem 0 1rem; }
+.yt-lite { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .5rem; width: 100%; aspect-ratio: 16 / 9; padding: 1.5rem 6rem 1.5rem 1.5rem; border: 0; border-radius: 16px; background: linear-gradient(135deg, #0b2338, #12506a); color: #fff; text-align: left; font: inherit; cursor: pointer; }
+.yt-lite b { font: 800 clamp(1.25rem, 3.4vw, 1.9rem)/1.2 var(--f-sans); }
+.yt-lite small { color: #dbeafe; font-size: .95rem; }
+.yt-tag { background: #fbbf24; color: #1f2937; border-radius: 99px; padding: .2rem .7rem; font: 800 .72rem var(--f-sans); letter-spacing: .05em; }
+.yt-play { position: absolute; right: 1.25rem; top: 50%; width: 64px; height: 64px; margin-top: -32px; display: grid; place-items: center; border-radius: 50%; background: #dc2626; font-size: 1.5rem; padding-left: 4px; }
+.yt-lite:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
+.yt-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 16px; }
