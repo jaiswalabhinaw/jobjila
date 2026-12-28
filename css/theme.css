@@ -1634,3 +1634,9 @@ form input::placeholder, form textarea::placeholder { color: var(--slate-2); }
 .rbt-course:hover, .rbt-course:focus-visible { border-color: #0f766e; text-decoration: none; }
 .rbt-share { align-self: flex-start; background: #128c4a; color: #fff; text-decoration: none; font-weight: 700; font-size: .88rem; border-radius: 99px; padding: 9px 16px; }
 .rbt-share:hover { color: #fff; }
+.mk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; margin-top: 16px; }
+.rbt-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.rbt-buy { background: #09243b; color: #fff; text-decoration: none; font-weight: 700; font-size: .88rem; border-radius: 99px; padding: 9px 16px; }
+.rbt-buy:hover { color: #fff; }
+.rbt-cell[hidden] { display: none; }
+#mkSearch { width: 100%; max-width: 420px; padding: 12px 16px; border: 1px solid #cbd5e1; border-radius: 12px; font: inherit; color: #17324a; background: #fff; }

@@ -19,6 +19,7 @@ const buildJobs = require("./jobs");
 const STATIC_URLS = [
   { url: "/",               priority: "1.0", freq: "weekly" },
   { url: "/solutions/",     priority: "0.9", freq: "monthly" },
+  { url: "/marketplace/",   priority: "0.9", freq: "weekly" },
   { url: "/partners/",      priority: "0.8", freq: "monthly" },
   { url: "/portfolio/",     priority: "0.7", freq: "monthly" },
   { url: "/it-advisory/",   priority: "0.9", freq: "monthly" },

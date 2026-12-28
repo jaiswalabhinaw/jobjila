@@ -22,7 +22,9 @@
       a.append(top, el('span', c.line), el('small', [c.lessons ? c.lessons + (c.lessons === 1 ? ' lesson' : ' lessons') : '', c.level].filter(Boolean).join(' · ')), el('b', 'See the course →'));
       s.href = 'https://wa.me/?text=' + encodeURIComponent('*' + c.title + '*\n' + (c.line ? c.line + '\n' : '') + '\n' + url);
       s.target = '_blank'; s.rel = 'noopener'; s.setAttribute('aria-label', 'Share ' + c.title + ' on WhatsApp');
-      cell.append(a, s); return cell;
+      var buy = el('a', 'Buy on WhatsApp', 'rbt-buy'), acts = el('div', '', 'rbt-acts');
+      buy.href = 'https://wa.me/918756680477?text=' + encodeURIComponent('Hi Jobjila, I want to join the ' + c.title + ' course.'); buy.target = '_blank'; buy.rel = 'noopener';
+      s.textContent = '↗ Share'; acts.append(buy, s); cell.append(a, acts); return cell;
     }));
   }).catch(function () {});
 })();

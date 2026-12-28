@@ -71,6 +71,41 @@ const pillarCards = () => `<div class="pillar-cards">
       </a>`).join("\n      ")}
     </div>`;
 
+/* One place to find and buy every course: recorded ones (live list) and the live weekend ones. */
+function marketplace() {
+  const lib = require("./lib");
+  const card = (c) => {
+    const msg = `Hi Jobjila, I want to join the ${c.name} course.`;
+    return `<div class="rbt-cell mk-item"><a class="rbt-course" href="/training/${c.slug}/"><strong style="background:linear-gradient(135deg,#09243b,#14507a)">${lib.esc(c.name)}</strong><span>${lib.esc(c.tagline || c.short || "")}</span><small>${lib.esc([c.duration, c.level].filter(Boolean).join(" · "))} · Live online</small><b>See the syllabus →</b></a><div class="rbt-acts"><a class="rbt-buy" href="${lib.wa(msg)}" target="_blank" rel="noopener">Buy on WhatsApp</a><a class="rbt-share" href="https://wa.me/?text=${encodeURIComponent(`*${c.name}*\n${site.url}/training/${c.slug}/`)}" target="_blank" rel="noopener">↗ Share</a></div></div>`;
+  };
+  return head({
+    title: "Course Marketplace: Presales, Cloud, Data Centre and IT Courses | Jobjila",
+    description: "All courses in one place. Recorded courses in presales, data centre design, RFP and disaster recovery, and live weekend courses in cloud, ITIL and infrastructure. Buy on WhatsApp.",
+    canonical: "/marketplace/",
+  }) + `
+<section class="page-hero" data-pillar="training">
+  <div class="wrap">
+    <h1>Course marketplace</h1>
+    <p>Every course in one place. See the details, then buy on WhatsApp.</p>
+    <p><input type="search" id="mkSearch" placeholder="Search a course" aria-label="Search a course"></p>
+  </div>
+</section>
+<section id="all-courses">
+  <div class="wrap">
+    <h2>Recorded courses</h2>
+    <p>Watch any time, with quizzes, a final exam and a certificate. Delivered on RoleBasedTraining.in.</p>
+    <div id="rbtCourses" class="mk-grid"><div class="rbt-cell mk-item"><a class="rbt-course" href="https://rolebasedtraining.in/course/"><strong style="background:linear-gradient(135deg,#065f46,#0d9488)">Presales Masterclass</strong><span>From qualification and discovery to sizing, RFP bids and commercial proposals.</span><b>See the course →</b></a></div></div>
+    <h2 style="margin-top:2.5rem">Live weekend courses</h2>
+    <p>Taught live online by a practising consultant. Every session is recorded.</p>
+    <div class="mk-grid">${lib.openCourses.map(card).join("")}</div>
+    <p id="mkNone" hidden>No course matches. Try another word.</p>
+  </div>
+  <script src="/js/courses.js" defer></script>
+  <script>document.getElementById("mkSearch").addEventListener("input",function(){var q=this.value.trim().toLowerCase(),n=0;document.querySelectorAll(".rbt-cell").forEach(function(c){var on=!q||c.textContent.toLowerCase().indexOf(q)>-1;c.hidden=!on;if(on)n++});document.getElementById("mkNone").hidden=n>0});</script>
+</section>
+` + lib.footer();
+}
+
 function home() {
 
   return head({
@@ -131,7 +166,7 @@ function home() {
 ${require("../data/videos.json").home}<section id="all-courses">
   <div class="wrap">
     <h2>All courses</h2>
-    <p>Choose a course to see its lessons. Delivered on RoleBasedTraining.in.</p>
+    <p>Choose a course to see its lessons. Delivered on RoleBasedTraining.in. <a href="/marketplace/">See the course marketplace</a></p>
     <div id="rbtCourses"><a class="rbt-course" href="https://rolebasedtraining.in/course/"><strong style="background:linear-gradient(135deg,#065f46,#0d9488)">Presales Masterclass</strong><span>From qualification and discovery to sizing, RFP bids and commercial proposals.</span><b>See the course →</b></a></div>
   </div>
   <script src="/js/courses.js" defer></script>
@@ -1581,6 +1616,7 @@ function thanks() {
 
 module.exports = function buildPages() {
   write("index.html", home());
+  write(path.join("marketplace", "index.html"), marketplace());
   write(path.join("solutions", "index.html"), solutions());
   write(path.join("partners", "index.html"), partners());
   write(path.join("thanks", "index.html"), thanks());
