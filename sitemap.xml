@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/hyderabad/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/mumbai/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -140,7 +140,13 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/sales/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/jobs/accounts/</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -169,7 +175,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://jobjila.com/job/hetero-labs-api-freshers-walk-in-hyderabad/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://jobjila.com/job/msn-laboratories-api-production-walk-in-rudraram/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/gaudium-school-teachers-walk-in-kollur-hyderabad/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -188,6 +206,18 @@
   </url>
   <url>
     <loc>https://jobjila.com/job/alivus-life-sciences-qc-production-walk-in-boisar/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/paytm-money-business-growth-intern-mba-mumbai/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/celigo-payroll-accountant-us-payroll-hyderabad/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -236,12 +266,6 @@
   </url>
   <url>
     <loc>https://jobjila.com/job/casagrand-quality-engineer-walk-in-chennai/</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jobjila.com/job/tide-business-development-executive-hyderabad/</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
