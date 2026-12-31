@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/noida/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -86,13 +86,13 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/bengaluru/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://jobjila.com/jobs/chennai/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -181,13 +181,31 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://jobjila.com/job/vee-healthtek-ar-caller-trainee-bengaluru/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://jobjila.com/job/wns-associate-walk-in-nashik/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://jobjila.com/job/hcltech-associate-manager-finance-ca-freshers-chennai/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://jobjila.com/job/tech-mahindra-customer-service-walk-in-pune/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/sowparnika-data-entry-inventory-walk-in-bengaluru/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -212,6 +230,12 @@
   </url>
   <url>
     <loc>https://jobjila.com/job/shodhana-laboratories-walk-in-hyderabad/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/kgis-tech-support-office-assistant-accountant-coimbatore/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -356,12 +380,6 @@
   </url>
   <url>
     <loc>https://jobjila.com/job/rubrik-product-management-intern-bengaluru/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://jobjila.com/job/paytm-service-operation-associate-noida/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
