@@ -86,7 +86,7 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/bengaluru/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -116,7 +116,7 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/ahmedabad/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -158,7 +158,7 @@
   </url>
   <url>
     <loc>https://jobjila.com/jobs/hr/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
@@ -181,6 +181,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://jobjila.com/job/hh-healthcare-packing-production-walk-in-pithampur/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/aculife-production-chemist-freshers-walk-in-ahmedabad/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://jobjila.com/job/swiss-eris-injectables-walk-in-vadodara/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
@@ -200,6 +212,18 @@
   </url>
   <url>
     <loc>https://jobjila.com/job/torrent-pharma-walk-in-daman/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/groww-associate-enterprise-risk-management-bengaluru/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jobjila.com/job/launchdarkly-recruiting-coordinator-bengaluru/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
